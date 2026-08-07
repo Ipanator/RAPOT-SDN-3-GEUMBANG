@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gelembung Pesan — Profil Kami</title>
+    <title>Gelembung Pesan Naik</title>
     <style>
         * {
             margin: 0;
@@ -22,7 +22,7 @@
 
         /* ======================================
            💬 GELEMBUNG PESAN NAIK KE ATAS
-           Seperti di Konser Ghea
+           Bentuk & warna biru seperti konser Ghea
            ====================================== */
         .latar-pesan {
             position: fixed;
@@ -51,17 +51,17 @@
             opacity: 0;
         }
 
-        /* Animasi naik ke atas perlahan */
+        /* ⬆️ ANIMASI NAIK KE ATAS PERLAHAN */
         @keyframes pesanNaik {
             0% {
                 transform: translateY(0);
                 opacity: 0;
             }
-            10% {
+            12% {
                 opacity: 0.95;
             }
             90% {
-                opacity: 0.8;
+                opacity: 0.85;
             }
             100% {
                 transform: translateY(-110vh);
@@ -70,7 +70,7 @@
         }
 
         /* ======================================
-           📸 FOTO PROFIL DI TENGAH
+           📸 JUDUL & FOTO PROFIL DI TENGAH
            ====================================== */
         h2 {
             text-align: center;
@@ -115,7 +115,6 @@
             }
         }
 
-        /* Foto bulat berkilau biru */
         .foto-bulat {
             width: 165px;
             height: 165px;
@@ -144,7 +143,6 @@
                 0 20px 50px rgba(0,0,0,0.4);
         }
 
-        /* Gelembung kata di bawah foto */
         .kata-siswa {
             margin-top: 28px;
             background: rgba(255,255,255,0.96);
@@ -183,7 +181,6 @@
             text-shadow: 0 2px 8px rgba(0,0,0,0.4);
         }
 
-        /* Responsif HP */
         @media (max-width: 768px) {
             .foto-bulat { width: 130px; height: 130px; }
             .kata-siswa { max-width: 170px; font-size: 13px; }
@@ -192,7 +189,7 @@
 </head>
 <body>
 
-    <!-- 💬 GELEMBUNG PESAN NAIK OTOMATIS -->
+    <!-- 💬 GELEMBUNG PESAN NAIK OTOMATIS DI LATAR BELAKANG -->
     <div class="latar-pesan"></div>
 
     <h2>✨ Gelembung Pesan Kami ✨</h2>
@@ -200,8 +197,8 @@
     <div class="baris-profil">
 
         <!-- ======================================================
-           📌 SALIN BAGIAN INI UNTUK SETIAP SISWA
-           Tinggal ganti foto, kata-kata, dan nama
+           📌 BAGIAN FOTO & PESAN TIAP SISWA
+           Tinggal ganti foto, kata, dan namanya
         ====================================================== -->
 
         <!-- SISWA 1 -->
@@ -211,8 +208,8 @@
                 <!-- 💡 Ganti nama file foto di sini -->
             </div>
             <div class="kata-siswa">
-                "Terus belajar dan pantang menyerah!"
-                <!-- 💡 Ganti dengan kata-kata / pesanmu -->
+                "Semangat belajar ya kawan!"
+                <!-- 💡 Ganti pesan singkat siswa -->
             </div>
             <div class="nama-siswa">— Andi —</div>
             <!-- 💡 Ganti nama siswa -->
@@ -224,7 +221,7 @@
                 <img src="foto2.jpg" alt="Foto Siswa">
             </div>
             <div class="kata-siswa">
-                "Bermimpi setinggi langit, raih dengan usaha."
+                "Ayo sukses bersama-sama!"
             </div>
             <div class="nama-siswa">— Budi —</div>
         </div>
@@ -235,7 +232,7 @@
                 <img src="foto3.jpg" alt="Foto Siswa">
             </div>
             <div class="kata-siswa">
-                "Jadilah bermanfaat untuk sesama."
+                "Jangan lupa tersenyum hari ini 😊"
             </div>
             <div class="nama-siswa">— Cici —</div>
         </div>
@@ -246,37 +243,39 @@
                 <img src="foto4.jpg" alt="Foto Siswa">
             </div>
             <div class="kata-siswa">
-                "Kebaikan kecil tetap berharga."
+                "Satu hati, terus melangkah!"
             </div>
             <div class="nama-siswa">— Dedi —</div>
         </div>
 
-        <!-- ➕ SALIN BLOK DI ATAS JIKA INGIN MENAMBAH SISWA LAIN -->
-
     </div>
 
-    <!-- ==============================================
-       ⚙️ BAGIAN INI: GELEMBUNG PESAN NAIK OTOMATIS
-       Siswa TIDAK PERLU mengubah bagian di bawah!
-       ============================================== -->
+    <!-- ======================================================
+       ⚙️ BAGIAN INI: DAFTAR KATA-KATA YANG NAIK KE ATAS
+       ✅ SUDAH DIISI SESUAI CONTOH YANG KAMU MINTA!
+       Tambah/hapus sesuka hati, tetap pakai tanda kutip & koma
+       ====================================================== -->
     <script>
         const wadah = document.querySelector('.latar-pesan');
         
-        // 📝 DAFTAR PESAN YANG NAIK KE ATAS
-        // Siswa BISA menambah/mengganti pesan di sini
+        // 📝 DAFTAR KATA-KATA YANG NAIK DARI BAWAH KE ATAS
+        // Gelembung biru muncul terus-menerus!
         const daftarPesan = [
-            "Semangat terus ya!",
-            "Pasti bisa 💪",
-            "Terus belajar!",
-            "Keren banget teman-teman!",
-            "Banggakan orang tua!",
-            "Mimpi setinggi langit ✨",
-            "Sukses untuk kita semua!",
-            "Jangan lupa berdoa 😊",
-            "Hari ini lebih baik dari kemarin",
-            "Bersama kita hebat!",
-            "Raih cita-cita tertinggi ⭐",
-            "Sabar, ikhlas, berusaha"
+            "halloo semuaa! 👋",
+            "ke kantin yuk! 🍜",
+            "semangat ya temanku!",
+            "siap belajar hari ini! 📚",
+            "cuaca cerah banget nih ☀️",
+            "ayo semangat terus!",
+            "jangan lupa senyum ya 😊",
+            "siapa yang punya bekal enak?",
+            "waktunya istirahat dong!",
+            "belajar bersama makin seru ✨",
+            "kita pasti bisa! 💪",
+            "terima kasih semuanya!",
+            "sampai jumpa nanti ya! 👋",
+            "tetap semangat walau lelah 😤",
+            "bersama kalian asyik banget!"
         ];
 
         function buatPesan() {
@@ -294,22 +293,22 @@
             const ukuran = Math.random() * 4 + 13;
             el.style.fontSize = ukuran + 'px';
 
-            // Kecepatan naik: makin panjang teks = makin lama
+            // Kecepatan naik: pesan pendek cepat, panjang agak lambat
             const durasi = teks.length * 0.25 + 7;
             el.style.animationDuration = durasi + 's';
 
             wadah.appendChild(el);
 
-            // Hapus setelah selesai, lalu buat pesan baru
+            // Hapus setelah selesai, lalu buat pesan baru otomatis
             setTimeout(() => {
                 el.remove();
                 buatPesan();
             }, durasi * 1000);
         }
 
-        // Jalankan gelembung pesan berurutan
-        for (let i = 0; i < 8; i++) {
-            setTimeout(buatPesan, i * 1200);
+        // Mulai jalankan pesan berurutan
+        for (let i = 0; i < 6; i++) {
+            setTimeout(buatPesan, i * 1400);
         }
     </script>
 
