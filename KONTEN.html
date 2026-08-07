@@ -1,235 +1,317 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>SDN 3 Gelumbang</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gelembung Pesan — Profil Kami</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
+        body {
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
 
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
+        /* ======================================
+           💬 GELEMBUNG PESAN NAIK KE ATAS
+           Seperti di Konser Ghea
+           ====================================== */
+        .latar-pesan {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
 
-body{
-    overflow:hidden;
-    font-family:'Outfit',sans-serif;
-    background:#061326;
-}
+        .pesan {
+            position: absolute;
+            bottom: -60px;
+            background: linear-gradient(135deg, #0078d7, #0099ff);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 20px;
+            border-bottom-left-radius: 6px;
+            font-size: 15px;
+            line-height: 1.4;
+            box-shadow: 0 4px 15px rgba(0, 120, 215, 0.35);
+            white-space: nowrap;
+            animation: pesanNaik linear forwards;
+            opacity: 0;
+        }
 
-.scene{
-position:relative;
-width:100%;
-height:100vh;
-overflow:hidden;
-display:flex;
-justify-content:center;
-align-items:center;
-background:
-radial-gradient(circle at 20% 20%,rgba(0,183,255,.18),transparent 30%),
-radial-gradient(circle at 80% 20%,rgba(112,0,255,.15),transparent 35%),
-radial-gradient(circle at 50% 100%,rgba(0,255,255,.15),transparent 45%),
-linear-gradient(180deg,#061326,#0a2e5f,#020b16);
-animation:bg 18s ease-in-out infinite alternate;
-}
+        /* Animasi naik ke atas perlahan */
+        @keyframes pesanNaik {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.95;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-110vh);
+                opacity: 0;
+            }
+        }
 
-@keyframes bg{
-0%{transform:scale(1);}
-100%{transform:scale(1.05);}
-}
+        /* ======================================
+           📸 FOTO PROFIL DI TENGAH
+           ====================================== */
+        h2 {
+            text-align: center;
+            color: #fff;
+            font-size: 34px;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 10;
+            text-shadow: 0 0 25px rgba(0, 150, 255, 0.5);
+            letter-spacing: 1px;
+        }
 
-.scene::after{
-content:"";
-position:absolute;
-inset:0;
-background:radial-gradient(circle,transparent 40%,rgba(0,0,0,.45));
-pointer-events:none;
-}
+        .baris-profil {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 50px 55px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
 
-.aurora{
-position:absolute;
-width:180%;
-height:180%;
-background:conic-gradient(from 0deg,
-rgba(0,255,255,.15),
-rgba(0,140,255,.18),
-rgba(124,77,255,.12),
-rgba(0,255,255,.15));
-filter:blur(120px);
-animation:rotate 40s linear infinite;
-}
+        .bungkus-profil {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: munculProfil 1.5s ease-out forwards;
+            opacity: 0;
+            transform: translateY(60px);
+        }
 
-@keyframes rotate{
-to{transform:rotate(360deg);}
-}
+        .bungkus-profil:nth-child(1) { animation-delay: 0.4s; }
+        .bungkus-profil:nth-child(2) { animation-delay: 0.6s; }
+        .bungkus-profil:nth-child(3) { animation-delay: 0.8s; }
+        .bungkus-profil:nth-child(4) { animation-delay: 1.0s; }
 
-.card{
-position:relative;
-width:75%;
-max-width:650px;
-padding:55px;
-text-align:center;
-border-radius:35px;
-background:rgba(255,255,255,.08);
-backdrop-filter:blur(20px);
-border:1px solid rgba(255,255,255,.15);
-box-shadow:0 20px 60px rgba(0,0,0,.35);
-animation:float 5s ease-in-out infinite;
-z-index:5;
-}
+        @keyframes munculProfil {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
-@keyframes float{
-50%{transform:translateY(-10px);}
-}
-  
-h1{
-    color:#fff;
-    font-size:40px;
-    font-weight:600;
-    line-height:1.3;
-    letter-spacing:-1px;
-    text-shadow:0 2px 8px rgba(0,0,0,.2);
-}
+        /* Foto bulat berkilau biru */
+        .foto-bulat {
+            width: 165px;
+            height: 165px;
+            border-radius: 50%;
+            border: 6px solid #fff;
+            overflow: hidden;
+            box-shadow: 
+                0 0 0 4px rgba(0, 150, 255, 0.3),
+                0 0 35px rgba(0, 150, 255, 0.5),
+                0 15px 40px rgba(0,0,0,0.4);
+            transition: 0.4s ease;
+            background: #e6f2ff;
+        }
 
-.line{
-width:80px;
-height:2px;
-margin:28px auto;
-background:linear-gradient(90deg,transparent,#7cecff,transparent);
-}
+        .foto-bulat img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
 
-p{
-color:#d7e9ff;
-font-size:18px;
-font-weight:400;
-font-style:italic;
-letter-spacing:0.8px;
-text-transform:none;
-opacity:.85;
-}
+        .foto-bulat:hover {
+            transform: scale(1.08);
+            box-shadow: 
+                0 0 0 4px rgba(0, 150, 255, 0.5),
+                0 0 50px rgba(0, 150, 255, 0.7),
+                0 20px 50px rgba(0,0,0,0.4);
+        }
 
-.star{
-position:absolute;
-background:#fff;
-border-radius:50%;
-animation:twinkle linear infinite;
-}
+        /* Gelembung kata di bawah foto */
+        .kata-siswa {
+            margin-top: 28px;
+            background: rgba(255,255,255,0.96);
+            color: #0f3460;
+            padding: 14px 20px;
+            border-radius: 22px;
+            border-bottom-left-radius: 6px;
+            max-width: 210px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.5;
+            box-shadow: 0 8px 25px rgba(0, 80, 150, 0.2);
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: munculKata 1.2s ease-out forwards;
+        }
 
-@keyframes twinkle{
-0%,100%{opacity:.2;transform:scale(.5);}
-50%{opacity:1;transform:scale(1.8);}
-}
+        .bungkus-profil:nth-child(1) .kata-siswa { animation-delay: 0.9s; }
+        .bungkus-profil:nth-child(2) .kata-siswa { animation-delay: 1.1s; }
+        .bungkus-profil:nth-child(3) .kata-siswa { animation-delay: 1.3s; }
+        .bungkus-profil:nth-child(4) .kata-siswa { animation-delay: 1.5s; }
 
-.bubble{
-position:absolute;
-bottom:-80px;
-border-radius:50%;
-background:rgba(255,255,255,.05);
-backdrop-filter:blur(5px);
-animation:rise linear infinite;
-}
+        @keyframes munculKata {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
-@keyframes rise{
-to{
-transform:translateY(-120vh);
-}
-}
+        .nama-siswa {
+            margin-top: 12px;
+            font-weight: 700;
+            color: #99ddff;
+            font-size: 16px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
 
-.glow{
-position:absolute;
-width:500px;
-height:500px;
-left:-150px;
-top:-150px;
-background:#00c8ff;
-border-radius:50%;
-filter:blur(170px);
-opacity:.18;
-animation:moveGlow 12s ease-in-out infinite alternate;
-}
-
-@keyframes moveGlow{
-100%{
-transform:translate(120px,80px);
-}
-}
-</style>
+        /* Responsif HP */
+        @media (max-width: 768px) {
+            .foto-bulat { width: 130px; height: 130px; }
+            .kata-siswa { max-width: 170px; font-size: 13px; }
+        }
+    </style>
 </head>
-
 <body>
 
-<div class="scene">
+    <!-- 💬 GELEMBUNG PESAN NAIK OTOMATIS -->
+    <div class="latar-pesan"></div>
 
-<div class="glow"></div>
+    <h2>✨ Gelembung Pesan Kami ✨</h2>
 
-<div class="aurora"></div>
+    <div class="baris-profil">
 
-<div class="card">
+        <!-- ======================================================
+           📌 SALIN BAGIAN INI UNTUK SETIAP SISWA
+           Tinggal ganti foto, kata-kata, dan nama
+        ====================================================== -->
 
-<h1>
-Lelah itu wajar<br>
-  
-<br>
+        <!-- SISWA 1 -->
+        <div class="bungkus-profil">
+            <div class="foto-bulat">
+                <img src="foto1.jpg" alt="Foto Siswa">
+                <!-- 💡 Ganti nama file foto di sini -->
+            </div>
+            <div class="kata-siswa">
+                "Terus belajar dan pantang menyerah!"
+                <!-- 💡 Ganti dengan kata-kata / pesanmu -->
+            </div>
+            <div class="nama-siswa">— Andi —</div>
+            <!-- 💡 Ganti nama siswa -->
+        </div>
 
-</h1>
+        <!-- SISWA 2 -->
+        <div class="bungkus-profil">
+            <div class="foto-bulat">
+                <img src="foto2.jpg" alt="Foto Siswa">
+            </div>
+            <div class="kata-siswa">
+                "Bermimpi setinggi langit, raih dengan usaha."
+            </div>
+            <div class="nama-siswa">— Budi —</div>
+        </div>
 
-<div class="line"></div>
+        <!-- SISWA 3 -->
+        <div class="bungkus-profil">
+            <div class="foto-bulat">
+                <img src="foto3.jpg" alt="Foto Siswa">
+            </div>
+            <div class="kata-siswa">
+                "Jadilah bermanfaat untuk sesama."
+            </div>
+            <div class="nama-siswa">— Cici —</div>
+        </div>
 
-<p>— Menyerah bukan jawabannya</p>
+        <!-- SISWA 4 -->
+        <div class="bungkus-profil">
+            <div class="foto-bulat">
+                <img src="foto4.jpg" alt="Foto Siswa">
+            </div>
+            <div class="kata-siswa">
+                "Kebaikan kecil tetap berharga."
+            </div>
+            <div class="nama-siswa">— Dedi —</div>
+        </div>
 
-</div>
+        <!-- ➕ SALIN BLOK DI ATAS JIKA INGIN MENAMBAH SISWA LAIN -->
 
-</div>
+    </div>
 
-<script>
+    <!-- ==============================================
+       ⚙️ BAGIAN INI: GELEMBUNG PESAN NAIK OTOMATIS
+       Siswa TIDAK PERLU mengubah bagian di bawah!
+       ============================================== -->
+    <script>
+        const wadah = document.querySelector('.latar-pesan');
+        
+        // 📝 DAFTAR PESAN YANG NAIK KE ATAS
+        // Siswa BISA menambah/mengganti pesan di sini
+        const daftarPesan = [
+            "Semangat terus ya!",
+            "Pasti bisa 💪",
+            "Terus belajar!",
+            "Keren banget teman-teman!",
+            "Banggakan orang tua!",
+            "Mimpi setinggi langit ✨",
+            "Sukses untuk kita semua!",
+            "Jangan lupa berdoa 😊",
+            "Hari ini lebih baik dari kemarin",
+            "Bersama kita hebat!",
+            "Raih cita-cita tertinggi ⭐",
+            "Sabar, ikhlas, berusaha"
+        ];
 
-const scene=document.querySelector(".scene");
+        function buatPesan() {
+            const el = document.createElement('div');
+            el.classList.add('pesan');
 
-for(let i=0;i<120;i++){
+            // Pilih pesan secara acak
+            const teks = daftarPesan[Math.floor(Math.random() * daftarPesan.length)];
+            el.textContent = teks;
 
-const s=document.createElement("div");
+            // Posisi acak dari kiri ke kanan
+            el.style.left = (Math.random() * 80 + 5) + '%';
 
-s.className="star";
+            // Ukuran huruf sedikit bervariasi
+            const ukuran = Math.random() * 4 + 13;
+            el.style.fontSize = ukuran + 'px';
 
-const size=Math.random()*3+1;
+            // Kecepatan naik: makin panjang teks = makin lama
+            const durasi = teks.length * 0.25 + 7;
+            el.style.animationDuration = durasi + 's';
 
-s.style.width=size+"px";
+            wadah.appendChild(el);
 
-s.style.height=size+"px";
+            // Hapus setelah selesai, lalu buat pesan baru
+            setTimeout(() => {
+                el.remove();
+                buatPesan();
+            }, durasi * 1000);
+        }
 
-s.style.left=Math.random()*100+"%";
-
-s.style.top=Math.random()*100+"%";
-
-s.style.animationDuration=(Math.random()*4+2)+"s";
-
-scene.appendChild(s);
-
-}
-
-for(let i=0;i<18;i++){
-
-const b=document.createElement("div");
-
-b.className="bubble";
-
-const size=Math.random()*35+10;
-
-b.style.width=size+"px";
-
-b.style.height=size+"px";
-
-b.style.left=Math.random()*100+"%";
-
-b.style.animationDuration=(Math.random()*15+10)+"s";
-
-b.style.animationDelay=(-Math.random()*20)+"s";
-
-scene.appendChild(b);
-
-}
-
-</script>
+        // Jalankan gelembung pesan berurutan
+        for (let i = 0; i < 8; i++) {
+            setTimeout(buatPesan, i * 1200);
+        }
+    </script>
 
 </body>
 </html>
