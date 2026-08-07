@@ -21,7 +21,7 @@
         }
 
         /* ======================================
-           💬 GELEMBUNG PESAN — DI DEPAN, RAMAI, LEMBUT NAIK
+           💬 GELEMBUNG PESAN — DI DEPAN, RAMAI, NAIK TERUS TANPA PUTUS
            ====================================== */
         .latar-pesan {
             position: fixed;
@@ -30,7 +30,7 @@
             width: 100%;
             height: 100%;
             pointer-events: none;
-            z-index: 15; /* ✅ GELEMBUNG DI DEPAN, tidak tertutup foto */
+            z-index: 15;
             overflow: hidden;
         }
 
@@ -39,29 +39,29 @@
             bottom: -60px;
             background: linear-gradient(135deg, #0078d7, #40b4ff);
             color: #fff;
-            padding: 12px 22px;
-            border-radius: 24px;
+            padding: 10px 18px;
+            border-radius: 22px;
             border-bottom-left-radius: 8px;
             font-size: 15px;
             line-height: 1.4;
-            box-shadow: 0 6px 20px rgba(0, 120, 215, 0.45);
+            box-shadow: 0 5px 18px rgba(0, 120, 215, 0.4);
             white-space: nowrap;
             animation: pesanNaikLembut linear forwards;
             opacity: 0;
         }
 
-        /* ⬆️ NAIK LAMBAT, LEMBUT, MENYENTUH HATI */
+        /* ⬆️ NAIK LAMBAT & LEMBUT */
         @keyframes pesanNaikLembut {
             0% {
-                transform: translateY(0) scale(0.8);
+                transform: translateY(0) scale(0.85);
                 opacity: 0;
             }
             12% {
                 transform: translateY(-5vh) scale(1);
-                opacity: 0.96;
+                opacity: 0.95;
             }
-            88% {
-                opacity: 0.88;
+            90% {
+                opacity: 0.85;
             }
             100% {
                 transform: translateY(-105vh) scale(1.05);
@@ -104,7 +104,7 @@
             max-width: 1250px;
             margin: 0 auto;
             position: relative;
-            z-index: 5; /* ✅ Foto DI BELAKANG gelembung */
+            z-index: 5;
         }
 
         .bungkus-foto {
@@ -185,7 +185,7 @@
 </head>
 <body>
 
-    <!-- 💬 GELEMBUNG PESAN NAIK — DI DEPAN, RAMAI, MENYENTUH -->
+    <!-- 💬 GELEMBUNG PESAN NAIK TERUS TANPA PUTUS -->
     <div class="latar-pesan"></div>
 
     <!-- 🏷️ JUDUL UTAMA -->
@@ -195,7 +195,7 @@
     </div>
 
     <!-- ======================================================
-       📸 FOTO BERSAMA — Salin blok untuk tambah foto
+       📸 FOTO BERSAMA
        ====================================================== -->
     <div class="wadah-foto">
 
@@ -215,7 +215,7 @@
                 <img src="foto2.jpg" alt="Foto Bersama Siswa">
             </div>
             <div class="keterangan-foto">
-                "Teman yang baik menuntun kepada kebaikan."
+                "Teman baik menuntun kepada kebaikan."
             </div>
         </div>
 
@@ -225,7 +225,7 @@
                 <img src="foto3.jpg" alt="Foto Bersama Siswa">
             </div>
             <div class="keterangan-foto">
-                "Senyummu adalah hadiah terindah untuk semua."
+                "Senyummu hadiah terindah untuk semua."
             </div>
         </div>
 
@@ -235,44 +235,70 @@
                 <img src="foto4.jpg" alt="Foto Bersama Siswa">
             </div>
             <div class="keterangan-foto">
-                "Bersama kita tumbuh, bersama kita bersinar."
+                "Bersama tumbuh, bersama bersinar."
             </div>
         </div>
 
     </div>
 
     <!-- ======================================================
-       ⚙️ KATA-KATA GELEMBUNG — RAMAI, MENYENTUH, LUCU & MANIS
+       ⚙️ KATA-KATA SINGKAT, BANYAK SEKALI, NAIK TERUS TANPA PUTUS
        ====================================================== -->
     <script>
         const wadah = document.querySelector('.latar-pesan');
         
-        // ✅ KATA-KATA RAMAI, MANIS, MENYENTUH HATI
+        // ✅ KATA-KATA SINGKAT, MANIS, MENYENTUH — SANGAT BANYAK!
         const daftarPesan = [
-            "halloo semuanya! 👋 Senang sekali bisa bersama kalian! 💙",
-            "Kalian hebat sekali! Teruslah bersinar ✨",
-            "Tetaplah anak yang sholeh dan sholehah 💙",
-            "Senyum itu sedekah 😊 Yuk tersenyum setiap hari!",
-            "Belajar itu menyenangkan kalau bersama teman-teman! 📚",
-            "Kasih sayang membuat kita kuat 💪",
-            "Hati yang baik lebih indah dari permata 💎",
-            "Bermimpilah setinggi langit, gapailah dengan doa & usaha ✨",
-            "Berbuat baiklah tanpa mengharap balasan 😊",
-            "Saling menyayangi, itulah keindahan sesungguhnya 💙",
-            "Setiap hari adalah hari yang baru dan indah ☀️",
-            "Jadilah seperti bunga, sebarkan keharuman kebaikan 🌸",
-            "Terima kasih ya sudah menjadi teman yang baik 💙",
-            "Semangat terus, masa depan cerah menantimu! 🌈",
-            "Dunia tersenyum melihat senyummu yang manis 😊",
-            "Rajin, sopan, dan penurut — itulah anak yang cerdas 💙",
-            "Cinta ilmu pengetahuan, cinta sesama, cinta Tuhan 💙",
-            "Langkah kecil hari ini, kesuksesan besar esok hari ✨",
-            "Jangan lupa berdoa sebelum belajar ya! 🤲",
-            "Kalian adalah bintang-bintang kecil yang bersinar ✨",
-            "Hati yang tulus membuat persahabatan abadi 💙",
-            "Sabar, tekun, dan tidak mudah menyerah 💪😊",
-            "Keindahan hati lebih bersinar dari bintang ⭐",
-            "Bersama kalian, sekolah jadi sangat menyenangkan! 💙"
+            "Halo semuanya! 👋",
+            "Senyum setiap hari 😊",
+            "Semangat belajar ya! 💪",
+            "Kalian hebat sekali! ✨",
+            "Tetaplah anak baik 💙",
+            "Kasih sayang membuat kuat 💙",
+            "Berbuat baiklah selalu 😊",
+            "Saling menyayangi teman 💙",
+            "Setiap hari penuh harapan ☀️",
+            "Rajinlah sejak dini 💙",
+            "Bermimpilah setinggi langit ✨",
+            "Jangan lupa berdoa 🤲",
+            "Hati tulus itu indah 💙",
+            "Sabar dan tekun ya! 💪",
+            "Terima kasih temanku 💙",
+            "Kita pasti bisa! 💪",
+            "Tersenyumlah, itu sedekah 😊",
+            "Bersama kita bahagia 💙",
+            "Cinta ilmu pengetahuan 📚",
+            "Masa depan cerah menantimu 🌈",
+            "Jadilah anak yang cerdas 💙",
+            "Berbuat baik tanpa pamrih 😊",
+            "Sekolah menyenangkan sekali! 💙",
+            "Sopan santun tunjukkan 😊",
+            "Bersinar seperti bintang ✨",
+            "Sayangi semua temanmu 💙",
+            "Berdoa sebelum belajar ya 🤲",
+            "Langkah kecil meraih mimpi ✨",
+            "Anak sholeh dan sholehah 💙",
+            "Senangi hidupmu dengan baik 😊",
+            "Hati bersih, pikiran jernih 💙",
+            "Kebaikan membawa kebahagiaan 😊",
+            "Rajin tekun pasti berhasil 💪",
+            "Peluk erat persahabatan 💙",
+            "Cerah wajahmu karena iman ✨",
+            "Jangan mudah menyerah ya 💪",
+            "Saling bantu sesama teman 💙",
+            "Indah berbagi kebahagiaan 😊",
+            "Cita-cita pasti tercapai ✨",
+            "Tetaplah rendah hati 💙",
+            "Belajar dengan gembira 📚",
+            "Dunia butuh kebaikanmu 😊",
+            "Bersama tumbuh bersama 💙",
+            "Senang sekali bersamamu 💙",
+            "Hati gembira wajah ceria 😊",
+            "Teruslah berbuat kebaikan 💙",
+            "Cahaya kebaikan menyinari ✨",
+            "Kuatkan hati dan tekad 💪",
+            "Manis tutur katamu 😊",
+            "Kita adalah keluarga 💙"
         ];
 
         function buatPesan() {
@@ -283,29 +309,29 @@
             const teks = daftarPesan[Math.floor(Math.random() * daftarPesan.length)];
             el.textContent = teks;
 
-            // Posisi acak, tersebar merata
-            el.style.left = (Math.random() * 75 + 5) + '%';
+            // Posisi acak menyebar
+            el.style.left = (Math.random() * 80 + 5) + '%';
 
             // Ukuran huruf bervariasi
-            const ukuran = Math.random() * 4 + 14;
+            const ukuran = Math.random() * 3 + 14;
             el.style.fontSize = ukuran + 'px';
 
-            // ⏱️ Naik LAMBAT & LEMBUT agar terasa MENYENTUH
-            const durasi = teks.length * 0.35 + 10;
+            // ⏱️ SINGKAT → CEPAT NAIK, TERUS TANPA PUTUS
+            const durasi = teks.length * 0.25 + 7;
             el.style.animationDuration = durasi + 's';
 
             wadah.appendChild(el);
 
-            // Hapus lalu buat pesan baru — RAMAI terus-menerus
+            // Hapus & BUAT BARU TERUS → TIDAK TERPUTUS
             setTimeout(() => {
                 el.remove();
                 buatPesan();
-            }, (durasi + Math.random() * 2) * 1000);
+            }, (durasi * 0.85));
         }
 
-        // ✅ LEBIH RAMAI — Banyak pesan muncul hampir bersamaan
-        for (let i = 0; i < 10; i++) {
-            setTimeout(buatPesan, i * 700);
+        // ✅ MUNCUL BANYAK SEKALI & RAPAT → TIDAK PUTUS!
+        for (let i = 0; i < 18; i++) {
+            setTimeout(buatPesan, i * 450);
         }
     </script>
 
