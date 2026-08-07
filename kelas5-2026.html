@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profil Siswa — Halaman Kreatif</title>
+    <title>Profil Gelembung Kreatif</title>
     <style>
         * {
             margin: 0;
@@ -13,185 +13,237 @@
         }
 
         body {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 50%, #a8edea 100%);
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 30px 20px;
+            padding: 40px 20px;
         }
 
-        .kartu {
-            background: #fff;
-            width: 100%;
-            max-width: 750px;
-            border-radius: 24px;
-            box-shadow: 0 22px 55px rgba(0,0,0,0.22);
-            overflow: hidden;
-            animation: muncul 0.9s ease-out;
-        }
-
-        @keyframes muncul {
-            from { opacity: 0; transform: translateY(35px) scale(0.95); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        .bagian-atas {
-            background: linear-gradient(135deg, #1e3c72, #2a5298);
-            padding: 45px 25px 30px;
+        h2 {
             text-align: center;
-            color: white;
+            color: #2c3e50;
+            font-size: 32px;
+            margin-bottom: 45px;
+            text-shadow: 0 2px 8px rgba(255,255,255,0.6);
+            letter-spacing: 1px;
         }
 
-        .lingkaran-foto {
-            width: 180px;
-            height: 180px;
+        /* Kontainer Semua Gelembung Foto */
+        .baris-gelembung {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* === BALON FOTO === */
+        .bungkus-gelembung {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            animation: naikKeAtas 1.2s ease-out forwards;
+            opacity: 0;
+            transform: translateY(80px);
+        }
+
+        /* Jeda agar muncul berurutan */
+        .bungkus-gelembung:nth-child(1) { animation-delay: 0.1s; }
+        .bungkus-gelembung:nth-child(2) { animation-delay: 0.25s; }
+        .bungkus-gelembung:nth-child(3) { animation-delay: 0.4s; }
+        .bungkus-gelembung:nth-child(4) { animation-delay: 0.55s; }
+        .bungkus-gelembung:nth-child(5) { animation-delay: 0.7s; }
+        .bungkus-gelembung:nth-child(6) { animation-delay: 0.85s; }
+
+        @keyframes naikKeAtas {
+            0% {
+                opacity: 0;
+                transform: translateY(80px) scale(0.7);
+            }
+            60% {
+                transform: translateY(-8px) scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* FOTO BULAT SEPERTI BALON */
+        .balon-foto {
+            width: 160px;
+            height: 160px;
             border-radius: 50%;
-            border: 6px solid #fff;
+            border: 7px solid #fff;
             overflow: hidden;
-            margin: 0 auto 18px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-            background: #eef;
+            box-shadow: 
+                0 12px 30px rgba(0,0,0,0.2),
+                inset 0 -8px 15px rgba(0,0,0,0.08);
+            position: relative;
+            z-index: 2;
+            transition: 0.3s ease;
+            background: linear-gradient(135deg, #fff, #e6fffa);
         }
 
-        .lingkaran-foto img {
+        .balon-foto img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
 
-        .bagian-atas h1 {
-            font-size: 30px;
-            margin-bottom: 6px;
-            letter-spacing: 0.5px;
+        /* TALI BALON */
+        .balon-foto::after {
+            content: '';
+            position: absolute;
+            bottom: -35px;
+            left: 50%;
+            width: 3px;
+            height: 40px;
+            background: linear-gradient(to bottom, #888, #bbb);
+            transform: translateX(-50%);
+            border-radius: 2px;
         }
 
-        .bagian-atas p {
-            font-size: 17px;
-            opacity: 0.92;
+        .balon-foto:hover {
+            transform: scale(1.08) rotate(-3deg);
+            box-shadow: 
+                0 18px 40px rgba(0,0,0,0.25),
+                inset 0 -8px 15px rgba(0,0,0,0.08);
         }
 
-        /* === 4 BAGIAN KREATIF DI BAWAH FOTO === */
-        .bagian-isi {
-            padding: 30px 35px 35px;
-        }
-
-        .grid-empat {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-            margin-top: 10px;
-        }
-
-        .kotak-isi {
-            background: linear-gradient(135deg, #f5f7fa, #e4e8f0);
-            padding: 22px 20px;
-            border-radius: 16px;
-            border-left: 5px solid #2a5298;
-            transition: all 0.35s ease;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-        }
-
-        .kotak-isi:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 10px 22px rgba(42,82,152,0.18);
-            border-left-color: #4facfe;
-        }
-
-        .kotak-isi h3 {
-            color: #1e3c72;
-            font-size: 17px;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .kotak-isi p {
-            color: #333;
-            font-size: 15px;
-            line-height: 1.6;
-        }
-
-        .footer {
+        /* === GELEMBUNG KATA-KATA === */
+        .gelembung-ucapan {
+            margin-top: 28px;
+            background: #fff;
+            padding: 14px 18px;
+            border-radius: 22px;
+            max-width: 200px;
             text-align: center;
-            padding-top: 18px;
-            margin-top: 10px;
-            border-top: 1px dashed #ccd6e0;
-            color: #666;
-            font-size: 13px;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #2c3e50;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: munculUcapan 1s ease-out forwards;
         }
 
-        /* Responsif di HP jadi 1 kolom */
-        @media (max-width: 600px) {
-            .grid-empat {
-                grid-template-columns: 1fr;
+        /* Jeda munculnya kata-kata setelah foto */
+        .bungkus-gelembung:nth-child(1) .gelembung-ucapan { animation-delay: 0.6s; }
+        .bungkus-gelembung:nth-child(2) .gelembung-ucapan { animation-delay: 0.75s; }
+        .bungkus-gelembung:nth-child(3) .gelembung-ucapan { animation-delay: 0.9s; }
+        .bungkus-gelembung:nth-child(4) .gelembung-ucapan { animation-delay: 1.05s; }
+        .bungkus-gelembung:nth-child(5) .gelembung-ucapan { animation-delay: 1.2s; }
+        .bungkus-gelembung:nth-child(6) .gelembung-ucapan { animation-delay: 1.35s; }
+
+        @keyframes munculUcapan {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.8);
             }
-            .bagian-isi {
-                padding: 25px 20px;
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Segitiga gelembung di atas */
+        .gelembung-ucapan::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 10px solid #fff;
+        }
+
+        /* Nama di bawah ucapan */
+        .nama-siswa {
+            margin-top: 10px;
+            font-weight: 600;
+            color: #1a5276;
+            font-size: 15px;
+        }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            .balon-foto {
+                width: 130px;
+                height: 130px;
+            }
+            .gelembung-ucapan {
+                max-width: 160px;
+                font-size: 13px;
             }
         }
     </style>
 </head>
 <body>
 
-    <div class="kartu">
+    <h2>✨ Profil Kami — Gelembung Impian ✨</h2>
+
+    <div class="baris-gelembung">
+
         <!-- ======================================================
-           ✅ BAGIAN YANG DIEDIT SISWA — TINGGAL GANTI ISINYA
+           📌 SALIN & TAMBAH BAGIAN INI UNTUK SETIAP SISWA
+           Tinggal ganti foto, nama, dan kata-katanya
         ====================================================== -->
 
-        <div class="bagian-atas">
-            <!-- 🖼️ Ganti foto: ubah nama file di src="" -->
-            <div class="lingkaran-foto">
-                <img src="foto_saya.jpg" alt="Foto Siswa">
-                <!-- 💡 Letakkan foto di folder yang sama, lalu ganti "foto_saya.jpg" dengan nama foto kamu -->
+        <!-- SISWA 1 -->
+        <div class="bungkus-gelembung">
+            <div class="balon-foto">
+                <img src="foto1.jpg" alt="Foto Siswa 1">
+                <!-- 💡 Ganti src="foto1.jpg" dengan nama foto siswa -->
             </div>
-
-            <!-- ✅ Ganti Nama -->
-            <h1>NAMA SISWA</h1>
-
-            <!-- ✅ Bisa isi kelas atau kata sapaan singkat -->
-            <p>Kelas — Kelompok / Kata-kata singkat</p>
+            <div class="gelembung-ucapan">
+                "Terus belajar dan pantang menyerah!"
+                <!-- 💡 Ganti dengan kata-kata / cita-cita siswa -->
+            </div>
+            <div class="nama-siswa">— Andi —</div>
+            <!-- 💡 Ganti dengan nama siswa -->
         </div>
 
-        <div class="bagian-isi">
-            <!-- === 4 BAGIAN UTAMA === -->
-            <div class="grid-empat">
-
-                <!-- 1. CITA-CITA -->
-                <div class="kotak-isi">
-                    <h3>🌟 Cita-cita</h3>
-                    <p>Menjadi orang yang bermanfaat, sukses, dan bisa membanggakan orang tua serta berguna bagi nusa dan bangsa.</p>
-                    <!-- 💡 Ganti teks di atas dengan cita-cita kamu -->
-                </div>
-
-                <!-- 2. HOBI & MINAT -->
-                <div class="kotak-isi">
-                    <h3>🎯 Hobi & Minat</h3>
-                    <p>Suka belajar hal baru, menggambar, membaca, mendengarkan musik, berolahraga, dan menjelajahi kreativitas.</p>
-                    <!-- 💡 Ganti dengan hobi dan hal yang kamu sukai -->
-                </div>
-
-                <!-- 3. KELEBIHAN / KEKUATAN -->
-                <div class="kotak-isi">
-                    <h3>💪 Kekuatan Diri</h3>
-                    <p>Selalu semangat belajar, pantang menyerah, mudah berteman, suka membantu, dan selalu berusaha menjadi lebih baik.</p>
-                    <!-- 💡 Isi kelebihan atau sifat baik yang kamu miliki -->
-                </div>
-
-                <!-- 4. MOTTO HIDUP -->
-                <div class="kotak-isi">
-                    <h3>✨ Motto Hidup</h3>
-                    <p>"Usaha tidak akan mengkhianati hasil. Tetap semangat, terus belajar, dan berdoa."</p>
-                    <!-- 💡 Isi dengan kalimat penyemangat atau motto kesayanganmu -->
-                </div>
-
+        <!-- SISWA 2 -->
+        <div class="bungkus-gelembung">
+            <div class="balon-foto">
+                <img src="foto2.jpg" alt="Foto Siswa 2">
             </div>
-
-            <div class="footer">
-                Halaman Profil Siswa — Karya Sendiri ✨
+            <div class="gelembung-ucapan">
+                "Membanggakan orang tua dan bermanfaat sesama."
             </div>
+            <div class="nama-siswa">— Budi —</div>
         </div>
+
+        <!-- SISWA 3 -->
+        <div class="bungkus-gelembung">
+            <div class="balon-foto">
+                <img src="foto3.jpg" alt="Foto Siswa 3">
+            </div>
+            <div class="gelembung-ucapan">
+                "Bermimpi setinggi langit, raih dengan usaha."
+            </div>
+            <div class="nama-siswa">— Cici —</div>
+        </div>
+
+        <!-- SISWA 4 -->
+        <div class="bungkus-gelembung">
+            <div class="balon-foto">
+                <img src="foto4.jpg" alt="Foto Siswa 4">
+            </div>
+            <div class="gelembung-ucapan">
+                "Kebaikan kecil lebih berharga dari kebesaran tanpa hati."
+            </div>
+            <div class="nama-siswa">— Dedi —</div>
+        </div>
+
+        <!-- ➕ SALIN BLOK DI ATAS JIKA INGIN MENAMBAH SISWA KE-5, KE-6, dst -->
+
     </div>
 
 </body>
