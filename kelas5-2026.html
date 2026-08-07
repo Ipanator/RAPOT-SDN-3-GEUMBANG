@@ -21,7 +21,7 @@
         }
 
         /* ======================================
-           💬 GELEMBUNG PESAN — DI DEPAN, RAMAI, NAIK TERUS TANPA PUTUS
+           💬 GELEMBUNG PESAN — JELAS TERLIHAT!
            ====================================== */
         .latar-pesan {
             position: fixed;
@@ -30,41 +30,42 @@
             width: 100%;
             height: 100%;
             pointer-events: none;
-            z-index: 15;
+            z-index: 999; /* ✅ PALING DEPAN, PASTI TERLIHAT! */
             overflow: hidden;
         }
 
         .pesan {
             position: absolute;
             bottom: -60px;
-            background: linear-gradient(135deg, #0078d7, #40b4ff);
+            background: linear-gradient(135deg, #0099ff, #33ccff); /* ✅ WARNA LEBIH TERANG */
             color: #fff;
-            padding: 10px 18px;
-            border-radius: 22px;
+            padding: 12px 20px;
+            border-radius: 24px;
             border-bottom-left-radius: 8px;
-            font-size: 15px;
+            font-size: 16px; /* ✅ HURUF LEBIH BESAR */
+            font-weight: 600; /* ✅ HURUF TEBAL */
             line-height: 1.4;
-            box-shadow: 0 5px 18px rgba(0, 120, 215, 0.4);
+            box-shadow: 0 0 25px rgba(0, 200, 255, 0.6); /* ✅ BERCahaya! */
             white-space: nowrap;
-            animation: pesanNaikLembut linear forwards;
+            animation: pesanNaikJelas linear forwards;
             opacity: 0;
         }
 
-        /* ⬆️ NAIK LAMBAT & LEMBUT */
-        @keyframes pesanNaikLembut {
+        /* ⬆️ NAIK LAMBAT BANGET — PASTI TERLIHAT! */
+        @keyframes pesanNaikJelas {
             0% {
-                transform: translateY(0) scale(0.85);
+                transform: translateY(0) scale(0.9);
                 opacity: 0;
             }
-            12% {
-                transform: translateY(-5vh) scale(1);
-                opacity: 0.95;
+            10% {
+                transform: translateY(-3vh) scale(1);
+                opacity: 1; /* ✅ LANGSUNG JELAS */
             }
             90% {
-                opacity: 0.85;
+                opacity: 1; /* ✅ TETAP JELAS LAMA */
             }
             100% {
-                transform: translateY(-105vh) scale(1.05);
+                transform: translateY(-105vh) scale(1);
                 opacity: 0;
             }
         }
@@ -94,7 +95,7 @@
         }
 
         /* ======================================
-           📸 FOTO BERSAMA — 2–4 ORANG PER FOTO
+           📸 FOTO BERSAMA
            ====================================== */
         .wadah-foto {
             display: flex;
@@ -147,14 +148,6 @@
             display: block;
         }
 
-        .bingkai-foto:hover {
-            transform: scale(1.03);
-            box-shadow: 
-                0 0 0 4px rgba(0, 150, 255, 0.5),
-                0 0 50px rgba(0, 150, 255, 0.7),
-                0 20px 50px rgba(0,0,0,0.4);
-        }
-
         .keterangan-foto {
             margin-top: 22px;
             background: rgba(255,255,255,0.96);
@@ -185,7 +178,7 @@
 </head>
 <body>
 
-    <!-- 💬 GELEMBUNG PESAN NAIK TERUS TANPA PUTUS -->
+    <!-- 💬 GELEMBUNG DI PALING DEPAN, JELAS TERLIHAT! -->
     <div class="latar-pesan"></div>
 
     <!-- 🏷️ JUDUL UTAMA -->
@@ -194,60 +187,40 @@
         <p>✨ KELAS 5 — TAHUN PELAJARAN 2025/2026 ✨</p>
     </div>
 
-    <!-- ======================================================
-       📸 FOTO BERSAMA
-       ====================================================== -->
+    <!-- 📸 FOTO BERSAMA -->
     <div class="wadah-foto">
-
-        <!-- FOTO 1 -->
         <div class="bungkus-foto">
             <div class="bingkai-foto">
                 <img src="foto1.jpg" alt="Foto Bersama Siswa">
             </div>
-            <div class="keterangan-foto">
-                "Belajar bersama, tumbuh bersama."
-            </div>
+            <div class="keterangan-foto">"Belajar bersama, tumbuh bersama."</div>
         </div>
-
-        <!-- FOTO 2 -->
         <div class="bungkus-foto">
             <div class="bingkai-foto">
                 <img src="foto2.jpg" alt="Foto Bersama Siswa">
             </div>
-            <div class="keterangan-foto">
-                "Teman sejati itu menyenangkan."
-            </div>
+            <div class="keterangan-foto">"Teman sejati itu menyenangkan."</div>
         </div>
-
-        <!-- FOTO 3 -->
         <div class="bungkus-foto">
             <div class="bingkai-foto">
                 <img src="foto3.jpg" alt="Foto Bersama Siswa">
             </div>
-            <div class="keterangan-foto">
-                "Bersama-sama kita pasti bisa."
-            </div>
+            <div class="keterangan-foto">"Bersama-sama kita pasti bisa."</div>
         </div>
-
-        <!-- FOTO 4 -->
         <div class="bungkus-foto">
             <div class="bingkai-foto">
                 <img src="foto4.jpg" alt="Foto Bersama Siswa">
             </div>
-            <div class="keterangan-foto">
-                "Sahabat sehati, selalu ceria."
-            </div>
+            <div class="keterangan-foto">"Sahabat sehati, selalu ceria."</div>
         </div>
-
     </div>
 
     <!-- ======================================================
-       ⚙️ 100 PERCAKAPAN SEHARI-HARI ALAN ANAK SEKOLAH
+       ⚙️ 100 PERCAKAPAN SEHARI-HARI — JELAS & LAMBAT NAIK
        ====================================================== -->
     <script>
         const wadah = document.querySelector('.latar-pesan');
         
-        // ✅ 100 KATA-KATA NGOBROL SEHARI-HARI ALAN TEMAN SEKOLAH
         const daftarPesan = [
             "Halo semua! Apa kabar? 😄",
             "Pagi temanku! Semangat ya! 👋",
@@ -348,33 +321,29 @@
             const el = document.createElement('div');
             el.classList.add('pesan');
 
-            // Pilih pesan secara acak
             const teks = daftarPesan[Math.floor(Math.random() * daftarPesan.length)];
             el.textContent = teks;
 
-            // Posisi acak menyebar
-            el.style.left = (Math.random() * 80 + 5) + '%';
-
-            // Ukuran huruf bervariasi
-            const ukuran = Math.random() * 3 + 14;
+            el.style.left = (Math.random() * 75 + 5) + '%';
+            const ukuran = Math.random() * 2 + 15;
             el.style.fontSize = ukuran + 'px';
 
-            // ⏱️ SINGKAT → NAIK TERUS TANPA PUTUS
-            const durasi = teks.length * 0.25 + 7;
+            // ⏱️ SANGAT LAMBAT — PASTI TERLIHAT JELAS!
+            const durasi = teks.length * 0.5 + 12; // ✅ SANGAT LAMBAT
             el.style.animationDuration = durasi + 's';
 
             wadah.appendChild(el);
 
-            // Hapus & BUAT BARU TERUS → NGOBROL TERUS!
+            // JEDA LEBIH PANJANG → PESAN TERLIHAT JELAS
             setTimeout(() => {
                 el.remove();
                 buatPesan();
-            }, (durasi * 0.8));
+            }, (durasi + 1));
         }
 
-        // ✅ MUNCUL BANYAK & RAPAT → NGOBROL TERUS TANPA HENTI!
-        for (let i = 0; i < 20; i++) {
-            setTimeout(buatPesan, i * 400);
+        // ✅ MUNCUL BERTAHAP, JELAS TERLIHAT!
+        for (let i = 0; i < 12; i++) {
+            setTimeout(buatPesan, i * 1000); // ✅ 1 DETIK TIAP PESAN
         }
     </script>
 
