@@ -21,7 +21,7 @@
         }
 
         /* ======================================
-           💬 GELEMBUNG PESAN NAIK KE ATAS
+           💬 GELEMBUNG PESAN — DI DEPAN, RAMAI, LEMBUT NAIK
            ====================================== */
         .latar-pesan {
             position: fixed;
@@ -30,31 +30,43 @@
             width: 100%;
             height: 100%;
             pointer-events: none;
-            z-index: 1;
+            z-index: 15; /* ✅ GELEMBUNG DI DEPAN, tidak tertutup foto */
             overflow: hidden;
         }
 
         .pesan {
             position: absolute;
             bottom: -60px;
-            background: linear-gradient(135deg, #0078d7, #0099ff);
+            background: linear-gradient(135deg, #0078d7, #40b4ff);
             color: #fff;
-            padding: 10px 18px;
-            border-radius: 20px;
-            border-bottom-left-radius: 6px;
+            padding: 12px 22px;
+            border-radius: 24px;
+            border-bottom-left-radius: 8px;
             font-size: 15px;
             line-height: 1.4;
-            box-shadow: 0 4px 15px rgba(0, 120, 215, 0.35);
+            box-shadow: 0 6px 20px rgba(0, 120, 215, 0.45);
             white-space: nowrap;
-            animation: pesanNaik linear forwards;
+            animation: pesanNaikLembut linear forwards;
             opacity: 0;
         }
 
-        @keyframes pesanNaik {
-            0% { transform: translateY(0); opacity: 0; }
-            12% { opacity: 0.95; }
-            90% { opacity: 0.85; }
-            100% { transform: translateY(-110vh); opacity: 0; }
+        /* ⬆️ NAIK LAMBAT, LEMBUT, MENYENTUH HATI */
+        @keyframes pesanNaikLembut {
+            0% {
+                transform: translateY(0) scale(0.8);
+                opacity: 0;
+            }
+            12% {
+                transform: translateY(-5vh) scale(1);
+                opacity: 0.96;
+            }
+            88% {
+                opacity: 0.88;
+            }
+            100% {
+                transform: translateY(-105vh) scale(1.05);
+                opacity: 0;
+            }
         }
 
         /* ======================================
@@ -82,8 +94,7 @@
         }
 
         /* ======================================
-           📸 KOTAK FOTO BERSAMA
-           1 foto berisi 2–4 siswa
+           📸 FOTO BERSAMA — 2–4 ORANG PER FOTO
            ====================================== */
         .wadah-foto {
             display: flex;
@@ -93,7 +104,7 @@
             max-width: 1250px;
             margin: 0 auto;
             position: relative;
-            z-index: 10;
+            z-index: 5; /* ✅ Foto DI BELAKANG gelembung */
         }
 
         .bungkus-foto {
@@ -106,19 +117,15 @@
             transform: translateY(60px);
         }
 
-        /* Muncul berurutan */
         .bungkus-foto:nth-child(1) { animation-delay: 0.3s; }
         .bungkus-foto:nth-child(2) { animation-delay: 0.5s; }
         .bungkus-foto:nth-child(3) { animation-delay: 0.7s; }
         .bungkus-foto:nth-child(4) { animation-delay: 0.9s; }
-        .bungkus-foto:nth-child(5) { animation-delay: 1.1s; }
-        .bungkus-foto:nth-child(6) { animation-delay: 1.3s; }
 
         @keyframes munculFoto {
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Bingkai foto — TIDAK TERPOTONG, otomatis rapi */
         .bingkai-foto {
             width: 100%;
             aspect-ratio: 4 / 3;
@@ -136,7 +143,7 @@
         .bingkai-foto img {
             width: 100%;
             height: 100%;
-            object-fit: cover; /* ✅ Foto TIDAK terpotong penting, tetap pas */
+            object-fit: cover;
             display: block;
         }
 
@@ -148,7 +155,6 @@
                 0 20px 50px rgba(0,0,0,0.4);
         }
 
-        /* Gelembung kata di bawah foto */
         .keterangan-foto {
             margin-top: 22px;
             background: rgba(255,255,255,0.96);
@@ -171,8 +177,6 @@
         .bungkus-foto:nth-child(2) .keterangan-foto { animation-delay: 1.0s; }
         .bungkus-foto:nth-child(3) .keterangan-foto { animation-delay: 1.2s; }
         .bungkus-foto:nth-child(4) .keterangan-foto { animation-delay: 1.4s; }
-        .bungkus-foto:nth-child(5) .keterangan-foto { animation-delay: 1.6s; }
-        .bungkus-foto:nth-child(6) .keterangan-foto { animation-delay: 1.8s; }
 
         @keyframes munculKata {
             to { opacity: 1; transform: translateY(0); }
@@ -181,7 +185,7 @@
 </head>
 <body>
 
-    <!-- 💬 GELEMBUNG PESAN NAIK OTOMATIS -->
+    <!-- 💬 GELEMBUNG PESAN NAIK — DI DEPAN, RAMAI, MENYENTUH -->
     <div class="latar-pesan"></div>
 
     <!-- 🏷️ JUDUL UTAMA -->
@@ -191,20 +195,17 @@
     </div>
 
     <!-- ======================================================
-       📸 FOTO BERSAMA — 1 FOTO BERISI 2–4 ORANG
-       Salin blok di bawah untuk menambah foto lainnya!
+       📸 FOTO BERSAMA — Salin blok untuk tambah foto
        ====================================================== -->
     <div class="wadah-foto">
 
-        <!-- FOTO 1 → Berisi 2–4 Siswa -->
+        <!-- FOTO 1 -->
         <div class="bungkus-foto">
             <div class="bingkai-foto">
                 <img src="foto1.jpg" alt="Foto Bersama Siswa">
-                <!-- 💡 Ganti nama file foto di sini -->
             </div>
             <div class="keterangan-foto">
-                "Semangat belajar dan berdoa demi masa depan!"
-                <!-- 💡 Ganti pesan/kata-kata untuk foto ini -->
+                "Belajar dengan hati, tumbuh dengan kasih."
             </div>
         </div>
 
@@ -214,7 +215,7 @@
                 <img src="foto2.jpg" alt="Foto Bersama Siswa">
             </div>
             <div class="keterangan-foto">
-                "Bersama-sama belajar, tumbuh menjadi anak yang cerdas!"
+                "Teman yang baik menuntun kepada kebaikan."
             </div>
         </div>
 
@@ -224,7 +225,7 @@
                 <img src="foto3.jpg" alt="Foto Bersama Siswa">
             </div>
             <div class="keterangan-foto">
-                "Rajin, tekun, dan saling menyayangi sesama teman."
+                "Senyummu adalah hadiah terindah untuk semua."
             </div>
         </div>
 
@@ -234,57 +235,77 @@
                 <img src="foto4.jpg" alt="Foto Bersama Siswa">
             </div>
             <div class="keterangan-foto">
-                "Raih cita-cita setinggi langit dengan usaha dan doa."
+                "Bersama kita tumbuh, bersama kita bersinar."
             </div>
         </div>
-
-        <!-- ➕ SALIN BLOK DI ATAS UNTUK TAMBAH FOTO KE-5, KE-6, dst -->
 
     </div>
 
     <!-- ======================================================
-       ⚙️ DAFTAR KATA-KATA GELEMBUNG NAIK KE ATAS
+       ⚙️ KATA-KATA GELEMBUNG — RAMAI, MENYENTUH, LUCU & MANIS
        ====================================================== -->
     <script>
         const wadah = document.querySelector('.latar-pesan');
         
+        // ✅ KATA-KATA RAMAI, MANIS, MENYENTUH HATI
         const daftarPesan = [
-            "halloo semuaa! 👋",
-            "ke kantin yuk! 🍜",
-            "semangat ya temanku!",
-            "siap belajar hari ini! 📚",
-            "cuaca cerah banget nih ☀️",
-            "ayo semangat terus!",
-            "jangan lupa senyum ya 😊",
-            "siapa yang punya bekal enak?",
-            "waktunya istirahat dong!",
-            "belajar bersama makin seru ✨",
-            "kita pasti bisa! 💪",
-            "terima kasih semuanya!",
-            "sampai jumpa nanti ya! 👋",
-            "tetap semangat walau lelah 😤",
-            "bersama kalian asyik banget!"
+            "halloo semuanya! 👋 Senang sekali bisa bersama kalian! 💙",
+            "Kalian hebat sekali! Teruslah bersinar ✨",
+            "Tetaplah anak yang sholeh dan sholehah 💙",
+            "Senyum itu sedekah 😊 Yuk tersenyum setiap hari!",
+            "Belajar itu menyenangkan kalau bersama teman-teman! 📚",
+            "Kasih sayang membuat kita kuat 💪",
+            "Hati yang baik lebih indah dari permata 💎",
+            "Bermimpilah setinggi langit, gapailah dengan doa & usaha ✨",
+            "Berbuat baiklah tanpa mengharap balasan 😊",
+            "Saling menyayangi, itulah keindahan sesungguhnya 💙",
+            "Setiap hari adalah hari yang baru dan indah ☀️",
+            "Jadilah seperti bunga, sebarkan keharuman kebaikan 🌸",
+            "Terima kasih ya sudah menjadi teman yang baik 💙",
+            "Semangat terus, masa depan cerah menantimu! 🌈",
+            "Dunia tersenyum melihat senyummu yang manis 😊",
+            "Rajin, sopan, dan penurut — itulah anak yang cerdas 💙",
+            "Cinta ilmu pengetahuan, cinta sesama, cinta Tuhan 💙",
+            "Langkah kecil hari ini, kesuksesan besar esok hari ✨",
+            "Jangan lupa berdoa sebelum belajar ya! 🤲",
+            "Kalian adalah bintang-bintang kecil yang bersinar ✨",
+            "Hati yang tulus membuat persahabatan abadi 💙",
+            "Sabar, tekun, dan tidak mudah menyerah 💪😊",
+            "Keindahan hati lebih bersinar dari bintang ⭐",
+            "Bersama kalian, sekolah jadi sangat menyenangkan! 💙"
         ];
 
         function buatPesan() {
             const el = document.createElement('div');
             el.classList.add('pesan');
+
+            // Pilih pesan secara acak
             const teks = daftarPesan[Math.floor(Math.random() * daftarPesan.length)];
             el.textContent = teks;
-            el.style.left = (Math.random() * 80 + 5) + '%';
-            const ukuran = Math.random() * 4 + 13;
+
+            // Posisi acak, tersebar merata
+            el.style.left = (Math.random() * 75 + 5) + '%';
+
+            // Ukuran huruf bervariasi
+            const ukuran = Math.random() * 4 + 14;
             el.style.fontSize = ukuran + 'px';
-            const durasi = teks.length * 0.25 + 7;
+
+            // ⏱️ Naik LAMBAT & LEMBUT agar terasa MENYENTUH
+            const durasi = teks.length * 0.35 + 10;
             el.style.animationDuration = durasi + 's';
+
             wadah.appendChild(el);
+
+            // Hapus lalu buat pesan baru — RAMAI terus-menerus
             setTimeout(() => {
                 el.remove();
                 buatPesan();
-            }, durasi * 1000);
+            }, (durasi + Math.random() * 2) * 1000);
         }
 
-        for (let i = 0; i < 6; i++) {
-            setTimeout(buatPesan, i * 1400);
+        // ✅ LEBIH RAMAI — Banyak pesan muncul hampir bersamaan
+        for (let i = 0; i < 10; i++) {
+            setTimeout(buatPesan, i * 700);
         }
     </script>
 
