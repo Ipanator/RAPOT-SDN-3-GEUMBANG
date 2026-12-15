@@ -34,19 +34,20 @@
         .kop-sekolah {
             background: #ffffff;
             border-radius: 12px;
-            padding: 12px 20px;
+            padding: 15px 20px;
             display: flex;
             align-items: center;
-            gap: 18px;
+            gap: 20px;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
             flex-shrink: 0;
         }
 
         .logo-sekolah {
-            width: 70px;
-            height: 70px;
+            width: 75px;
+            height: 75px;
             object-fit: contain;
             flex-shrink: 0;
+            border-radius: 6px;
         }
 
         .teks-kop {
@@ -64,7 +65,7 @@
             font-size: clamp(1.1rem, 2.5vw, 1.6rem);
             font-weight: 700;
             color: #000;
-            margin: 2px 0 4px;
+            margin: 3px 0 5px;
         }
 
         .teks-kop p {
@@ -76,7 +77,7 @@
         .garis-pembatas {
             height: 2px;
             background: #000;
-            margin-top: 6px;
+            margin-top: 8px;
         }
 
         /* ============== MENU KELAS ============== */
@@ -84,7 +85,7 @@
             background: rgba(255, 255, 255, 0.12);
             backdrop-filter: blur(8px);
             border-radius: 12px;
-            padding: 10px 15px;
+            padding: 15px 20px;
             text-align: center;
             border: 1px solid rgba(255, 255, 255, 0.2);
             flex-shrink: 0;
@@ -93,34 +94,42 @@
         .menu-kelas h3 {
             color: #fff;
             font-size: clamp(0.9rem, 1.8vw, 1.15rem);
-            margin-bottom: 8px;
+            margin-bottom: 12px;
             font-weight: 600;
         }
 
         .tombol-kelas {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 10px;
             justify-content: center;
         }
 
         .btn-kelas {
-            padding: 6px 14px;
+            padding: 10px 18px;
             border: none;
-            border-radius: 8px;
-            background: #fff;
+            border-radius: 10px;
+            background: #ffffff;
             color: #1e3c72;
             font-weight: 600;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             cursor: pointer;
-            transition: all 0.25s ease;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            min-width: 90px;
         }
 
-        .btn-kelas:hover, .btn-kelas.active {
+        .btn-kelas:hover {
             background: #2a5298;
-            color: #fff;
+            color: #ffffff;
             transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(42, 82, 152, 0.3);
+        }
+
+        .btn-kelas.active {
+            background: linear-gradient(135deg, #2a5298, #3a7bd5);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(42, 82, 152, 0.4);
         }
 
         /* ============== JUDUL ============== */
@@ -128,7 +137,7 @@
             background: rgba(255, 255, 255, 0.12);
             backdrop-filter: blur(8px);
             border-radius: 12px;
-            padding: 12px 20px;
+            padding: 15px 20px;
             text-align: center;
             border: 1px solid rgba(255, 255, 255, 0.2);
             flex-shrink: 0;
@@ -138,7 +147,7 @@
             color: #fff;
             font-size: clamp(1.2rem, 2.5vw, 1.8rem);
             font-weight: 700;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
         }
 
         .header-card p {
@@ -204,10 +213,10 @@
         .status-info {
             background: rgba(255, 255, 255, 0.1);
             border-radius: 8px;
-            padding: 6px 12px;
+            padding: 8px 15px;
             text-align: center;
             color: #fff;
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             flex-shrink: 0;
         }
 
@@ -215,7 +224,7 @@
             background: rgba(255, 255, 255, 0.12);
             backdrop-filter: blur(8px);
             border-radius: 10px;
-            padding: 8px 15px;
+            padding: 10px 15px;
             text-align: center;
             border: 1px solid rgba(255, 255, 255, 0.2);
             flex-shrink: 0;
@@ -229,7 +238,7 @@
         .loading {
             color: #fff;
             text-align: center;
-            padding: 30px;
+            padding: 40px 20px;
             font-size: 1rem;
         }
 
@@ -238,27 +247,29 @@
             .kop-sekolah {
                 flex-direction: column;
                 text-align: center;
-                padding: 10px 15px;
-                gap: 8px;
+                padding: 15px;
+                gap: 12px;
             }
-            .logo-sekolah { width: 55px; height: 55px; }
+            .logo-sekolah { width: 65px; height: 65px; }
             .ranking-grid { grid-template-columns: repeat(2, 1fr); }
+            .btn-kelas { padding: 8px 14px; font-size: 0.85rem; min-width: 80px; }
+            .menu-kelas { padding: 12px; }
         }
 
         @media (max-width: 480px) {
-            html, body { padding: 5px 8px; }
-            .ranking-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
-            .rank-card { padding: 8px 10px; }
-            .btn-kelas { padding: 5px 10px; font-size: 0.78rem; }
+            html, body { padding: 8px 10px; }
+            .ranking-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .rank-card { padding: 10px; }
+            .tombol-kelas { gap: 8px; }
         }
     </style>
 </head>
 <body>
     <div class="container">
 
-        <!-- KOP SEKOLAH -->
+        <!-- KOP SEKOLAH - Pastikan nama file logo sesuai! -->
         <div class="kop-sekolah">
-            <img src="logo2.png" alt="Logo SDN 3 Gelumbang" class="logo-sekolah">
+            <img src="logo-sekolah.png" alt="Logo SDN 3 Gelumbang" class="logo-sekolah" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22><rect fill=%22%23ddd%22 width=%2280%22 height=%2280%22 rx=%228%22/><text x=%2240%22 y=%2245%22 text-anchor=%22middle%22 font-size=%2212%22 fill=%22%23666%22>Logo</text></svg>'">
             <div class="teks-kop">
                 <h4>PEMERINTAH KABUPATEN MUARA ENIM</h4>
                 <h2>SDN 3 GELUMBANG</h2>
@@ -271,7 +282,7 @@
         <div class="menu-kelas">
             <h3>PILIH KELAS</h3>
             <div class="tombol-kelas" id="tombolKelas">
-                <button class="btn-kelas" data-kelas="Semua">SEMUA KELAS</button>
+                <button class="btn-kelas active" data-kelas="Semua">SEMUA</button>
                 <button class="btn-kelas" data-kelas="I">KELAS I</button>
                 <button class="btn-kelas" data-kelas="II">KELAS II</button>
                 <button class="btn-kelas" data-kelas="III">KELAS III</button>
@@ -317,9 +328,9 @@
                 tampilkanData();
             } catch (err) {
                 document.getElementById('statusInfo').innerHTML = 
-                    `❌ Gagal memuat data: ${err.message} — Pastikan file data-peringkat.json sudah diunggah`;
+                    `⚠️ Belum ada data. Buat file <strong>data-peringkat.json</strong> di folder yang sama untuk menampilkan daftar siswa.`;
                 document.getElementById('daftarPeringkat').innerHTML = 
-                    `<div class="loading">Periksa berkas data-peringkat.json</div>`;
+                    `<div class="loading">Siap untuk menampilkan data peringkat siswa</div>`;
             }
         }
 
