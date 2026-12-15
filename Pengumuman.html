@@ -269,7 +269,7 @@
 
         <!-- KOP SEKOLAH -->
         <div class="kop-sekolah">
-            <img src="logo2.png" alt="Logo SDN 3 Gelumbang" class="logo-sekolah" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22><rect fill=%22%23ddd%22 width=%2280%22 height=%2280%22 rx=%228%22/><text x=%2240%22 y=%2245%22 text-anchor=%22middle%22 font-size=%2212%22 fill=%22%23666%22>Logo</text></svg>'">
+            <img src="logo-sekolah.png" alt="Logo SDN 3 Gelumbang" class="logo-sekolah" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22><rect fill=%22%23ddd%22 width=%2280%22 height=%2280%22 rx=%228%22/><text x=%2240%22 y=%2245%22 text-anchor=%22middle%22 font-size=%2212%22 fill=%22%23666%22>Logo</text></svg>'">
             <div class="teks-kop">
                 <h4>PEMERINTAH KABUPATEN MUARA ENIM</h4>
                 <h2>SDN 3 GELUMBANG</h2>
@@ -321,16 +321,20 @@
         async function muatDataJSON() {
             try {
                 const res = await fetch('data-peringkat.json');
-                if (!res.ok) throw new Error('File tidak ditemukan');
+                if (!res.ok) throw new Error('File tidak ditemukan! Pastikan nama file data-peringkat.json');
                 semuaData = await res.json();
                 document.getElementById('statusInfo').innerHTML = 
                     `✅ Data berhasil dimuat — <strong>${semuaData.length}</strong> siswa terdaftar`;
                 tampilkanData();
             } catch (err) {
                 document.getElementById('statusInfo').innerHTML = 
-                    `⚠️ Belum ada data. Buat file <strong>data-peringkat.json</strong> di folder yang sama untuk menampilkan daftar siswa.`;
+                    `❌ ERROR: ${err.message}<br>
+                    <small>Pastikan: <br>
+                    1. Nama file = <strong>data-peringkat.json</strong><br>
+                    2. Ditempatkan di folder yang sama dengan index.html<br>
+                    3. Jika dibuka dengan double klik, browser akan memblokir! Gunakan Live Server atau unggah ke hosting</small>`;
                 document.getElementById('daftarPeringkat').innerHTML = 
-                    `<div class="loading">Siap untuk menampilkan data peringkat siswa</div>`;
+                    `<div class="loading">Data belum dapat ditampilkan</div>`;
             }
         }
 
@@ -366,8 +370,7 @@
                         <h3>${siswa.nama}</h3>
                         <p>
                             Kelas: <strong>${siswa.kelas}</strong><br>
-                            Jumlah Nilai: <strong>${siswa.jumlah_nilai}</strong><br>
-                            Rata-rata: <strong>${siswa.rata_rata}</strong>
+                            Jumlah Nilai: <strong>${siswa.jumlah_nilai}</strong>
                         </p>
                     </div>
                 `;
@@ -381,4 +384,13 @@
                 document.querySelectorAll('.btn-kelas').forEach(btn => btn.classList.remove('active'));
                 // Tandai tombol yang diklik
                 e.target.classList.add('active');
-               
+                kelasTerpilih = e.target.dataset.kelas;
+                tampilkanData();
+            }
+        });
+
+        // Jalankan saat halaman selesai dimuat
+        document.addEventListener('DOMContentLoaded', muatDataJSON);
+    </script>
+</body>
+</html>
