@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman Peringkat Siswa - Pembagian Raport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298, #3a7bd5);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .header-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 35px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            margin-bottom: 30px;
+        }
+
+        .header-card h1 {
+            color: #ffffff;
+            font-size: clamp(1.7rem, 4vw, 2.9rem);
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.25);
+        }
+
+        .header-card p {
+            color: #e0ecff;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            font-weight: 400;
+        }
+
+        .ranking-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .rank-card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 22px;
+            padding: 26px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+            transition: all 0.35s ease;
+            border-left: 7px solid;
+        }
+
+        .rank-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+        }
+
+        .rank-1 {
+            border-left-color: #FFD700;
+            background: linear-gradient(145deg, #fffdf2, #fff8d9);
+        }
+
+        .rank-2 {
+            border-left-color: #C0C8D0;
+            background: linear-gradient(145deg, #f7f8fa, #eef0f3);
+        }
+
+        .rank-3 {
+            border-left-color: #CD7F32;
+            background: linear-gradient(145deg, #fff7f0, #ffe9d8);
+        }
+
+        .rank-other {
+            border-left-color: #346ed9;
+            background: linear-gradient(145deg, #f4f8ff, #eaf0ff);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 7px 16px;
+            border-radius: 30px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+        }
+
+        .badge-1 {
+            background: linear-gradient(135deg, #FFD700, #FFB300);
+        }
+
+        .badge-2 {
+            background: linear-gradient(135deg, #b0b8c1, #9ca3ad);
+        }
+
+        .badge-3 {
+            background: linear-gradient(135deg, #cd7f32, #b26926);
+        }
+
+        .badge-other {
+            background: linear-gradient(135deg, #346ed9, #254fa8);
+        }
+
+        .rank-card h3 {
+            font-size: 1.4rem;
+            color: #1a2b4c;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .rank-card p {
+            color: #475569;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .footer-note {
+            margin-top: 40px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 28px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .footer-note p {
+            color: #e6f0ff;
+            font-size: 1.05rem;
+        }
+
+        @media (max-width: 480px) {
+            .header-card {
+                padding: 24px;
+            }
+            .rank-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-card">
+            <h1>🏆 PENGUMUMAN PERINGKAT SISWA</h1>
+            <p>Hasil Pembagian Raport — Semester Tahun Pelajaran</p>
+        </div>
+
+        <div class="ranking-grid">
+            <!-- PERINGKAT 1 -->
+            <div class="rank-card rank-1">
+                <span class="badge badge-1">PERINGKAT 1</span>
+                <h3>Nama Siswa</h3>
+                <p>Kelas : <strong>______</strong><br>Nilai Rata‑rata : <strong>______</strong></p>
+            </div>
+            <!-- PERINGKAT 2 -->
+            <div class="rank-card rank-2">
+                <span class="badge badge-2">PERINGKAT 2</span>
+                <h3>Nama Siswa</h3>
+                <p>Kelas : <strong>______</strong><br>Nilai Rata‑rata : <strong>______</strong></p>
+            </div>
+            <!-- PERINGKAT 3 -->
+            <div class="rank-card rank-3">
+                <span class="badge badge-3">PERINGKAT 3</span>
+                <h3>Nama Siswa</h3>
+                <p>Kelas : <strong>______</strong><br>Nilai Rata‑rata : <strong>______</strong></p>
+            </div>
+            <!-- PERINGKAT 4 -->
+            <div class="rank-card rank-other">
+                <span class="badge badge-other">PERINGKAT 4</span>
+                <h3>Nama Siswa</h3>
+                <p>Kelas : <strong>______</strong><br>Nilai Rata‑rata : <strong>______</strong></p>
+            </div>
+            <!-- PERINGKAT 5 -->
+            <div class="rank-card rank-other">
+                <span class="badge badge-other">PERINGKAT 5</span>
+                <h3>Nama Siswa</h3>
+                <p>Kelas : <strong>______</strong><br>Nilai Rata‑rata : <strong>______</strong></p>
+            </div>
+            <!-- PERINGKAT 6 -->
+            <div class="rank-card rank-other">
+                <span class="badge badge-other">PERINGKAT 6</span>
+                <h3>Nama Siswa</h3>
+                <p>Kelas : <strong>______</strong><br>Nilai Rata‑rata : <strong>______</strong></p>
+            </div>
+            <!-- PERINGKAT 7 -->
+            <div class="rank-card rank-other">
+                <span class="badge badge-other">PERINGKAT 7</span>
+                <h3>Nama Siswa</h3>
+                <p>Kelas : <strong>______</strong><br>Nilai Rata‑rata : <strong>______</strong></p>
+            </div>
+            <!-- PERINGKAT 8 -->
+            <div class="rank-card rank-other">
+                <span class="badge badge-other">PERINGKAT 8</span>
+                <h3>Nama Siswa</h3>
+                <p>Kelas : <strong>______</strong><br>Nilai Rata‑rata : <strong>______</strong></p>
+            </div>
+            <!-- PERINGKAT 9 -->
+            <div class="rank-card rank-other">
+                <span class="badge badge-other">PERINGKAT 9</span>
+                <h3>Nama Siswa</h3>
+                <p>Kelas : <strong>______</strong><br>Nilai Rata‑rata : <strong>______</strong></p>
+            </div>
+            <!-- PERINGKAT 10 -->
+            <div class="rank-card rank-other">
+                <span class="badge badge-other">PERINGKAT 10</span>
+                <h3>Nama Siswa</h3>
+                <p>Kelas : <strong>______</strong><br>Nilai Rata‑rata : <strong>______</strong></p>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <p><em>Selamat kepada seluruh siswa yang telah meraih prestasi! Tetap semangat belajar dan berjuang untuk masa depan yang lebih baik.</em></p>
+        </div>
+    </div>
+</body>
+</html>
