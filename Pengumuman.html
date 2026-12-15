@@ -14,11 +14,11 @@
         }
 
         html, body {
-            background: linear-gradient(135deg, #e8f4ff, #d6e8fc, #c4dcf8);
+            background: linear-gradient(135deg, #f0f7ff, #e0efff, #d4e7ff);
             min-height: 100vh;
             height: auto;
             overflow-x: hidden;
-            padding: 10px 15px;
+            padding: 12px 15px;
         }
 
         .container {
@@ -26,19 +26,20 @@
             margin: 0 auto;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 16px;
         }
 
         /* ============== KOP SEKOLAH ============== */
         .kop-sekolah {
             background: #ffffff;
-            border-radius: 20px;
-            padding: 18px 22px;
+            border-radius: 24px;
+            padding: 20px 24px;
             display: flex;
             align-items: center;
-            justify-content: center;   /* ✅ KEMBALI RATA TENGAH */
-            gap: 15px;                 /* ✅ Jarak logo & teks — sesuaikan sesuai selera */
-            box-shadow: 0 6px 20px rgba(100, 150, 220, 0.15);
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 8px 25px rgba(120, 170, 230, 0.15);
+            border: 1px solid rgba(170, 200, 240, 0.3);
         }
 
         .logo-sekolah {
@@ -46,7 +47,9 @@
             height: 75px;
             object-fit: contain;
             flex-shrink: 0;
-            border-radius: 12px;
+            border-radius: 16px;
+            padding: 4px;
+            background: #fff;
         }
 
         .teks-kop {
@@ -57,197 +60,220 @@
         .teks-kop h4 {
             font-size: clamp(0.75rem, 1.5vw, 0.95rem);
             font-weight: 600;
-            color: #2c4a7c;
+            color: #3b5b8a;
+            letter-spacing: 0.3px;
         }
 
         .teks-kop h2 {
-            font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+            font-size: clamp(1.1rem, 2.5vw, 1.7rem);
             font-weight: 700;
-            color: #1f3864;
-            margin: 3px 0 5px;
+            color: #254578;
+            margin: 4px 0 6px;
+            letter-spacing: 0.5px;
         }
 
         .teks-kop p {
-            font-size: clamp(0.65rem, 1.3vw, 0.82rem);
-            color: #445577;
-            line-height: 1.4;
+            font-size: clamp(0.65rem, 1.3vw, 0.85rem);
+            color: #556b8f;
+            line-height: 1.5;
         }
 
         .baris-email-npsn {
             display: flex;
             justify-content: center;
-            gap: 20px;
+            gap: 24px;
             font-size: clamp(0.65rem, 1.3vw, 0.82rem);
-            color: #445577;
+            color: #556b8f;
         }
 
         .garis-pembatas {
             height: 2px;
-            background: #7aa7d8;
-            margin: 8px auto 0;
-            max-width: 700px;
+            background: linear-gradient(90deg, transparent, #94b8e8, transparent);
+            margin: 10px auto 0;
+            max-width: 600px;
+            border-radius: 2px;
         }
 
         /* ============== MENU KELAS ============== */
         .menu-kelas {
-            background: rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 16px 20px;
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 22px 24px;
             text-align: center;
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            box-shadow: 0 6px 20px rgba(100, 150, 220, 0.12);
+            box-shadow: 0 8px 25px rgba(120, 170, 230, 0.12);
+            border: 1px solid rgba(170, 200, 240, 0.3);
         }
 
         .menu-kelas h3 {
-            color: #2c4a7c;
-            font-size: clamp(0.9rem, 1.8vw, 1.15rem);
-            margin-bottom: 12px;
+            color: #3b5b8a;
+            font-size: clamp(0.95rem, 2vw, 1.2rem);
+            margin-bottom: 16px;
             font-weight: 600;
         }
 
         .tombol-kelas {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 12px;
             justify-content: center;
         }
 
         .btn-kelas {
-            padding: 10px 18px;
+            padding: 12px 22px;
             border: none;
-            border-radius: 16px;
-            background: #ffffff;
-            color: #2c4a7c;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #f0f6ff, #e6f0ff);
+            color: #3b5b8a;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 3px 10px rgba(100, 150, 220, 0.15);
-            min-width: 90px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(120, 170, 230, 0.1);
+            min-width: 95px;
+            border: 1px solid rgba(150, 190, 240, 0.25);
         }
 
         .btn-kelas:hover {
-            background: linear-gradient(135deg, #7fb3e8, #5b9bd5);
+            background: linear-gradient(135deg, #a4c8f8, #7ab0f0);
             color: #ffffff;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(91, 155, 213, 0.3);
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 20px rgba(100, 160, 230, 0.25);
         }
 
         .btn-kelas.active {
-            background: linear-gradient(135deg, #7fb3e8, #5b9bd5);
+            background: linear-gradient(135deg, #7ab0f0, #5a98e8);
             color: #ffffff;
-            box-shadow: 0 4px 12px rgba(91, 155, 213, 0.4);
+            box-shadow: 0 6px 18px rgba(90, 152, 232, 0.35);
+            transform: scale(1.02);
         }
 
         /* ============== JUDUL ============== */
         .header-card {
-            background: rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 16px 20px;
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 24px 20px;
             text-align: center;
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            box-shadow: 0 6px 20px rgba(100, 150, 220, 0.12);
+            box-shadow: 0 8px 25px rgba(120, 170, 230, 0.12);
+            border: 1px solid rgba(170, 200, 240, 0.3);
         }
 
         .header-card h1 {
-            color: #1f3864;
-            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            color: #254578;
+            font-size: clamp(1.3rem, 2.8vw, 1.9rem);
             font-weight: 700;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
         }
 
         .header-card p {
-            color: #445577;
-            font-size: clamp(0.75rem, 1.5vw, 0.95rem);
+            color: #6078a0;
+            font-size: clamp(0.78rem, 1.5vw, 0.98rem);
         }
 
         /* ============== DAFTAR PERINGKAT ============== */
         .ranking-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 12px 14px;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 16px 18px;
         }
 
         .rank-card {
-            background: #fff;
-            border-radius: 18px;
-            padding: 12px 14px;
-            box-shadow: 0 5px 16px rgba(100, 150, 220, 0.12);
-            border-left: 5px solid;
-            transition: all 0.25s ease;
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 18px 16px;
+            box-shadow: 0 6px 20px rgba(120, 170, 230, 0.12);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(170, 200, 240, 0.25);
+        }
+
+        .rank-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            border-radius: 22px 22px 0 0;
         }
 
         .rank-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 24px rgba(100, 150, 220, 0.18);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(120, 170, 230, 0.18);
         }
 
-        .rank-1 { border-left-color: #ffd966; background: linear-gradient(135deg, #fffbf0, #fff3d9); }
-        .rank-2 { border-left-color: #b4c7e7; background: linear-gradient(135deg, #f7f9fc, #edf1f8); }
-        .rank-3 { border-left-color: #f4b183; background: linear-gradient(135deg, #fff7f2, #ffe8dd); }
-        .rank-other { border-left-color: #8faadc; background: linear-gradient(135deg, #f4f8ff, #ebf2fc); }
+        .rank-1 { background: linear-gradient(145deg, #fffdf5, #fff9e8); }
+        .rank-1::before { background: linear-gradient(90deg, #ffd700, #ffb800, #ffd700); }
+        
+        .rank-2 { background: linear-gradient(145deg, #f8f9fc, #f0f4fa); }
+        .rank-2::before { background: linear-gradient(90deg, #c8d2e0, #a8b8cc, #c8d2e0); }
+        
+        .rank-3 { background: linear-gradient(145deg, #fff8f5, #ffefe5); }
+        .rank-3::before { background: linear-gradient(90deg, #f8a878, #e89058, #f8a878); }
+        
+        .rank-other { background: linear-gradient(145deg, #f5f9ff, #edf4ff); }
+        .rank-other::before { background: linear-gradient(90deg, #8ab8f0, #6a98e8, #8ab8f0); }
 
         .badge {
             display: inline-block;
-            padding: 4px 12px;
-            border-radius: 22px;
+            padding: 5px 14px;
+            border-radius: 50px;
             color: #fff;
             font-weight: 600;
-            font-size: 0.75rem;
+            font-size: 0.78rem;
+            margin-bottom: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+        }
+
+        .badge-1 { background: linear-gradient(135deg, #ffd700, #f5b800); }
+        .badge-2 { background: linear-gradient(135deg, #b8c8e0, #98acc8); }
+        .badge-3 { background: linear-gradient(135deg, #f8a878, #e08050); }
+        .badge-other { background: linear-gradient(135deg, #8ab8f0, #6a98e8); }
+
+        .rank-card h3 {
+            font-size: 1rem;
+            color: #254578;
+            font-weight: 600;
             margin-bottom: 6px;
         }
 
-        .badge-1 { background: linear-gradient(135deg, #ffd966, #f6b842); }
-        .badge-2 { background: linear-gradient(135deg, #b4c7e7, #8ea8d0); }
-        .badge-3 { background: linear-gradient(135deg, #f4b183, #e08954); }
-        .badge-other { background: linear-gradient(135deg, #8faadc, #6b8fbf); }
-
-        .rank-card h3 {
-            font-size: 0.95rem;
-            color: #1f3864;
-            font-weight: 600;
-            margin-bottom: 2px;
-        }
-
         .rank-card p {
-            color: #445577;
-            font-size: 0.78rem;
-            line-height: 1.4;
+            color: #556b8f;
+            font-size: 0.82rem;
+            line-height: 1.5;
         }
 
         /* ============== STATUS & FOOTER ============== */
         .status-info {
-            background: rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(8px);
-            border-radius: 14px;
-            padding: 10px 15px;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 14px 20px;
             text-align: center;
-            color: #2c4a7c;
-            font-size: 0.85rem;
-            box-shadow: 0 4px 12px rgba(100, 150, 220, 0.1);
+            color: #3b5b8a;
+            font-size: 0.88rem;
+            box-shadow: 0 6px 18px rgba(120, 170, 230, 0.1);
+            border: 1px solid rgba(170, 200, 240, 0.25);
         }
 
         .footer-note {
-            background: rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(10px);
-            border-radius: 18px;
-            padding: 12px 16px;
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 18px 20px;
             text-align: center;
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            box-shadow: 0 6px 20px rgba(100, 150, 220, 0.12);
+            box-shadow: 0 8px 25px rgba(120, 170, 230, 0.12);
+            border: 1px solid rgba(170, 200, 240, 0.3);
         }
 
         .footer-note p {
-            color: #445577;
-            font-size: clamp(0.7rem, 1.3vw, 0.85rem);
+            color: #556b8f;
+            font-size: clamp(0.75rem, 1.3vw, 0.9rem);
         }
 
         .loading {
-            color: #2c4a7c;
+            color: #556b8f;
             text-align: center;
-            padding: 40px 20px;
+            padding: 50px 20px;
             font-size: 1rem;
         }
 
@@ -256,24 +282,24 @@
             .kop-sekolah {
                 flex-direction: column;
                 text-align: center;
-                padding: 16px;
+                padding: 18px;
                 gap: 12px;
             }
             .logo-sekolah { width: 65px; height: 65px; }
             .baris-email-npsn {
                 flex-direction: column;
-                gap: 4px;
+                gap: 5px;
             }
-            .ranking-grid { grid-template-columns: repeat(2, 1fr); }
-            .btn-kelas { padding: 8px 14px; font-size: 0.85rem; min-width: 80px; }
-            .menu-kelas { padding: 12px; }
+            .ranking-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+            .btn-kelas { padding: 10px 18px; font-size: 0.88rem; min-width: 85px; }
+            .menu-kelas { padding: 18px; }
         }
 
         @media (max-width: 480px) {
-            html, body { padding: 8px 10px; }
-            .ranking-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-            .rank-card { padding: 10px; }
-            .tombol-kelas { gap: 8px; }
+            html, body { padding: 10px 12px; }
+            .ranking-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .rank-card { padding: 15px 14px; }
+            .tombol-kelas { gap: 10px; }
         }
     </style>
 </head>
@@ -282,7 +308,7 @@
 
         <!-- KOP SEKOLAH -->
         <div class="kop-sekolah">
-            <img src="logo2.png" alt="Logo SDN 3 Gelumbang" class="logo-sekolah" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22><rect fill=%22%23ddd%22 width=%2280%22 height=%2280%22 rx=%228%22/><text x=%2240%22 y=%2245%22 text-anchor=%22middle%22 font-size=%2212%22 fill=%22%23666%22>Logo</text></svg>'">
+            <img src="logo2.png" alt="Logo SDN 3 Gelumbang" class="logo-sekolah" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22><rect fill=%22%23ddd%22 width=%2280%22 height=%2280%22 rx=%2212%22/><text x=%2240%22 y=%2245%22 text-anchor=%22middle%22 font-size=%2211%22 fill=%22%23666%22>Logo</text></svg>'">
             <div class="teks-kop">
                 <h4>PEMERINTAH KABUPATEN MUARA ENIM</h4>
                 <h2>SDN 3 GELUMBANG</h2>
@@ -297,35 +323,35 @@
 
         <!-- PILIH KELAS -->
         <div class="menu-kelas">
-            <h3>PILIH KELAS</h3>
+            <h3>✨ PILIH KELAS ✨</h3>
             <div class="tombol-kelas" id="tombolKelas">
-                <button class="btn-kelas active" data-kelas="Rekap">REKAP 10 TERBESAR</button>
-                <button class="btn-kelas" data-kelas="I">KELAS I</button>
-                <button class="btn-kelas" data-kelas="II">KELAS II</button>
-                <button class="btn-kelas" data-kelas="III">KELAS III</button>
-                <button class="btn-kelas" data-kelas="IV">KELAS IV</button>
-                <button class="btn-kelas" data-kelas="V">KELAS V</button>
-                <button class="btn-kelas" data-kelas="VI">KELAS VI</button>
+                <button class="btn-kelas active" data-kelas="Rekap">🏆 REKAP 10 TERBESAR</button>
+                <button class="btn-kelas" data-kelas="I">🌸 KELAS I</button>
+                <button class="btn-kelas" data-kelas="II">🌼 KELAS II</button>
+                <button class="btn-kelas" data-kelas="III">🌻 KELAS III</button>
+                <button class="btn-kelas" data-kelas="IV">🌺 KELAS IV</button>
+                <button class="btn-kelas" data-kelas="V">🌹 KELAS V</button>
+                <button class="btn-kelas" data-kelas="VI">🌳 KELAS VI</button>
             </div>
         </div>
 
         <!-- JUDUL -->
         <div class="header-card">
-            <h1>PENGUMUMAN PERINGKAT SISWA</h1>
+            <h1>🎉 PENGUMUMAN PERINGKAT SISWA 🎉</h1>
             <p>Hasil Pembagian Raport Semester GANJIL &nbsp;|&nbsp; Tahun Pelajaran 2026 / 2027</p>
         </div>
 
         <!-- STATUS INFO -->
-        <div class="status-info" id="statusInfo">Memuat data dari berkas JSON...</div>
+        <div class="status-info" id="statusInfo">⏳ Memuat data dari berkas JSON...</div>
 
         <!-- DAFTAR PERINGKAT -->
         <div class="ranking-grid" id="daftarPeringkat">
-            <div class="loading">Sedang memuat data siswa...</div>
+            <div class="loading">🌟 Sedang memuat data siswa...</div>
         </div>
 
         <!-- KETERANGAN BAWAH -->
         <div class="footer-note">
-            <p>Selamat kepada siswa berprestasi! Tetap semangat dan terus berjuang meraih cita-cita.</p>
+            <p>💐 Selamat kepada siswa berprestasi! Tetap semangat dan terus berjuang meraih cita-cita. Semangat belajarnya ya! 💪</p>
         </div>
 
     </div>
@@ -350,7 +376,7 @@
                     2. Ditempatkan di folder yang sama dengan index.html<br>
                     3. Jika dibuka dengan double klik, browser akan memblokir! Gunakan Live Server atau unggah ke hosting</small>`;
                 document.getElementById('daftarPeringkat').innerHTML = 
-                    `<div class="loading">Data belum dapat ditampilkan</div>`;
+                    `<div class="loading">📂 Data belum dapat ditampilkan</div>`;
             }
         }
 
@@ -365,7 +391,7 @@
             }
 
             if (dataTampil.length === 0) {
-                wadah.innerHTML = `<div class="loading">Belum ada data untuk kelas ini</div>`;
+                wadah.innerHTML = `<div class="loading">📭 Belum ada data untuk kelas ini</div>`;
                 return;
             }
 
@@ -379,7 +405,7 @@
 
                 return `
                     <div class="rank-card ${kelasKartu}">
-                        <span class="badge ${kelasBadge}">PERINGKAT ${siswa.peringkat}</span>
+                        <span class="badge ${kelasBadge}">${siswa.peringkat === 1 ? '🥇' : siswa.peringkat === 2 ? '🥈' : siswa.peringkat === 3 ? '🥉' : '⭐'} PERINGKAT ${siswa.peringkat}</span>
                         <h3>${siswa.nama}</h3>
                         <p>
                             Kelas: <strong>${siswa.kelas}</strong><br>
@@ -390,16 +416,4 @@
             }).join('');
         }
 
-        document.getElementById('tombolKelas').addEventListener('click', function(e) {
-            if (e.target.classList.contains('btn-kelas')) {
-                document.querySelectorAll('.btn-kelas').forEach(btn => btn.classList.remove('active'));
-                e.target.classList.add('active');
-                kelasTerpilih = e.target.dataset.kelas;
-                tampilkanData();
-            }
-        });
-
-        document.addEventListener('DOMContentLoaded', muatDataJSON);
-    </script>
-</body>
-</html>
+        document.getElementById('tombol
