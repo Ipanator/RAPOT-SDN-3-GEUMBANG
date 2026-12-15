@@ -31,14 +31,16 @@
 
         /* ============== KOP SEKOLAH ============== */
         .kop-sekolah {
-            background: #ffffff;
-            border-radius: 20px;
-            padding: 18px 22px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 6px 20px rgba(100, 150, 220, 0.15);
-        }
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;  /* ← Tambah ini */
+    gap: 8px;                       /* ← Kecilkan jadi 8px */
+    box-shadow: 0 6px 20px rgba(100, 150, 220, 0.15);
+}
+
 
         .logo-sekolah {
             width: 75px;
@@ -49,9 +51,10 @@
         }
 
         .teks-kop {
-            width: 100%;
-            text-align: center;
-        }
+    flex: none;        /* ← UBAG DARI flex: 1 MENJADI flex: none */
+    text-align: center;
+}
+
 
         .teks-kop h4 {
             font-size: clamp(0.75rem, 1.5vw, 0.95rem);
