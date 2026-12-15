@@ -14,232 +14,251 @@
         }
 
         html, body {
-            background: linear-gradient(135deg, #1e3c72, #2a5298, #3a7bd5);
+            background: linear-gradient(145deg, #0f2040, #1e3c72, #2a5298, #3a7bd5);
             min-height: 100vh;
             height: 100vh;
             overflow: auto;
-            padding: 10px 15px;
+            padding: 12px 18px;
         }
 
         .container {
-            max-width: 1100px;
+            max-width: 1150px;
             margin: 0 auto;
             height: 100%;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 14px;
         }
 
         /* ============== KOP SEKOLAH ============== */
         .kop-sekolah {
             background: #ffffff;
-            border-radius: 12px;
-            padding: 15px 20px;
+            border-radius: 16px;
+            padding: 20px 26px;
             display: flex;
             align-items: center;
-            gap: 20px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            gap: 24px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
             flex-shrink: 0;
         }
 
         .logo-sekolah {
-            width: 75px;
-            height: 75px;
+            width: 85px;
+            height: 85px;
             object-fit: contain;
             flex-shrink: 0;
-            border-radius: 6px;
+            border-radius: 8px;
         }
 
         .teks-kop {
             flex: 1;
-            text-align: center;
         }
 
         .teks-kop h4 {
-            font-size: clamp(0.75rem, 1.5vw, 0.95rem);
+            text-align: center;
+            font-size: clamp(0.85rem, 1.6vw, 1.05rem);
             font-weight: 600;
             color: #000;
+            letter-spacing: 0.6px;
         }
 
         .teks-kop h2 {
-            font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+            text-align: center;
+            font-size: clamp(1.3rem, 2.7vw, 1.8rem);
             font-weight: 700;
             color: #000;
-            margin: 3px 0 5px;
+            margin: 4px 0 8px;
+            letter-spacing: 0.7px;
         }
 
-        .teks-kop p {
-            font-size: clamp(0.65rem, 1.3vw, 0.82rem);
+        .alamat-kop {
+            text-align: center;
+            font-size: clamp(0.72rem, 1.4vw, 0.9rem);
             color: #222;
-            line-height: 1.4;
+            margin-bottom: 6px;
+        }
+
+        .baris-bawah-kop {
+            display: flex;
+            justify-content: space-between;
+            font-size: clamp(0.7rem, 1.3vw, 0.85rem);
+            color: #333;
         }
 
         .garis-pembatas {
-            height: 2px;
+            height: 3px;
             background: #000;
-            margin-top: 8px;
+            margin-top: 12px;
         }
 
         /* ============== MENU KELAS ============== */
         .menu-kelas {
-            background: rgba(255, 255, 255, 0.12);
-            backdrop-filter: blur(8px);
-            border-radius: 12px;
-            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(14px);
+            border-radius: 18px;
+            padding: 20px 24px;
             text-align: center;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.28);
             flex-shrink: 0;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
         }
 
         .menu-kelas h3 {
             color: #fff;
-            font-size: clamp(0.9rem, 1.8vw, 1.15rem);
-            margin-bottom: 12px;
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            margin-bottom: 16px;
             font-weight: 600;
+            letter-spacing: 0.5px;
         }
 
         .tombol-kelas {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 12px;
             justify-content: center;
         }
 
         .btn-kelas {
-            padding: 10px 18px;
+            padding: 12px 22px;
             border: none;
-            border-radius: 10px;
+            border-radius: 14px;
             background: #ffffff;
             color: #1e3c72;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-            min-width: 90px;
+            transition: all 0.35s ease;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+            min-width: 100px;
         }
 
         .btn-kelas:hover {
-            background: #2a5298;
+            background: linear-gradient(135deg, #2a5298, #3a7bd5);
             color: #ffffff;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(42, 82, 152, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(42, 82, 152, 0.35);
         }
 
         .btn-kelas.active {
             background: linear-gradient(135deg, #2a5298, #3a7bd5);
             color: #ffffff;
-            box-shadow: 0 4px 12px rgba(42, 82, 152, 0.4);
+            box-shadow: 0 6px 18px rgba(42, 82, 152, 0.45);
         }
 
         /* ============== JUDUL ============== */
         .header-card {
-            background: rgba(255, 255, 255, 0.12);
-            backdrop-filter: blur(8px);
-            border-radius: 12px;
-            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(14px);
+            border-radius: 18px;
+            padding: 22px 26px;
             text-align: center;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.28);
             flex-shrink: 0;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
         }
 
         .header-card h1 {
             color: #fff;
-            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            font-size: clamp(1.4rem, 3vw, 2.1rem);
             font-weight: 700;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
+            letter-spacing: 0.6px;
         }
 
         .header-card p {
-            color: #e0ecff;
-            font-size: clamp(0.75rem, 1.5vw, 0.95rem);
+            color: #e6f0ff;
+            font-size: clamp(0.85rem, 1.7vw, 1.05rem);
         }
 
         /* ============== DAFTAR PERINGKAT ============== */
         .ranking-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 8px 12px;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 12px 16px;
             flex: 1;
         }
 
         .rank-card {
             background: #fff;
-            border-radius: 10px;
-            padding: 10px 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            border-left: 4px solid;
-            transition: all 0.25s ease;
+            border-radius: 16px;
+            padding: 14px 16px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            border-left: 6px solid;
+            transition: all 0.3s ease;
         }
 
         .rank-card:hover {
-            transform: translateY(-3px);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.16);
         }
 
-        .rank-1 { border-left-color: #FFD700; background: linear-gradient(135deg, #fffdf2, #fff9dc); }
-        .rank-2 { border-left-color: #C0C8D0; background: #f7f8fa; }
-        .rank-3 { border-left-color: #CD7F32; background: linear-gradient(135deg, #fff7f0, #ffe9d8); }
-        .rank-other { border-left-color: #346ed9; background: #f4f8ff; }
+        .rank-1 { border-left-color: #FFD700; background: linear-gradient(145deg, #fffdf4, #fffbdb); }
+        .rank-2 { border-left-color: #C0C8D0; background: linear-gradient(145deg, #fbfbfc, #f4f6f8); }
+        .rank-3 { border-left-color: #CD7F32; background: linear-gradient(145deg, #fff9f4, #ffeeda); }
+        .rank-other { border-left-color: #346ed9; background: linear-gradient(145deg, #f6faff, #edf2ff); }
 
         .badge {
             display: inline-block;
-            padding: 3px 10px;
-            border-radius: 20px;
+            padding: 5px 14px;
+            border-radius: 24px;
             color: #fff;
             font-weight: 600;
-            font-size: 0.75rem;
-            margin-bottom: 5px;
+            font-size: 0.8rem;
+            margin-bottom: 8px;
         }
 
         .badge-1 { background: linear-gradient(135deg, #FFD700, #FFB300); }
-        .badge-2 { background: linear-gradient(135deg, #b0b8c1, #9ca3ad); }
-        .badge-3 { background: linear-gradient(135deg, #cd7f32, #b26926); }
-        .badge-other { background: linear-gradient(135deg, #346ed9, #254fa8); }
+        .badge-2 { background: linear-gradient(135deg, #b8c0c8, #a0a8b0); }
+        .badge-3 { background: linear-gradient(135deg, #cd7f32, #b86c28); }
+        .badge-other { background: linear-gradient(135deg, #346ed9, #2854b8); }
 
         .rank-card h3 {
-            font-size: 0.95rem;
-            color: #1a2b4c;
+            font-size: 1.05rem;
+            color: #152440;
             font-weight: 600;
-            margin-bottom: 2px;
+            margin-bottom: 4px;
         }
 
         .rank-card p {
-            color: #475569;
-            font-size: 0.78rem;
-            line-height: 1.4;
+            color: #405065;
+            font-size: 0.85rem;
+            line-height: 1.5;
         }
 
         /* ============== STATUS & FOOTER ============== */
         .status-info {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 8px;
-            padding: 8px 15px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 10px 18px;
             text-align: center;
             color: #fff;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.22);
         }
 
         .footer-note {
-            background: rgba(255, 255, 255, 0.12);
-            backdrop-filter: blur(8px);
-            border-radius: 10px;
-            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(14px);
+            border-radius: 16px;
+            padding: 14px 20px;
             text-align: center;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.28);
             flex-shrink: 0;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
         }
 
         .footer-note p {
             color: #e6f0ff;
-            font-size: clamp(0.7rem, 1.3vw, 0.85rem);
+            font-size: clamp(0.8rem, 1.5vw, 0.95rem);
         }
 
         .loading {
             color: #fff;
             text-align: center;
-            padding: 40px 20px;
-            font-size: 1rem;
+            padding: 50px 20px;
+            font-size: 1.1rem;
         }
 
         /* ============== HP ============== */
@@ -247,20 +266,25 @@
             .kop-sekolah {
                 flex-direction: column;
                 text-align: center;
-                padding: 15px;
-                gap: 12px;
+                padding: 18px;
+                gap: 16px;
             }
-            .logo-sekolah { width: 65px; height: 65px; }
+            .logo-sekolah { width: 70px; height: 70px; }
+            .baris-bawah-kop {
+                flex-direction: column;
+                gap: 4px;
+                text-align: center;
+            }
             .ranking-grid { grid-template-columns: repeat(2, 1fr); }
-            .btn-kelas { padding: 8px 14px; font-size: 0.85rem; min-width: 80px; }
-            .menu-kelas { padding: 12px; }
+            .btn-kelas { padding: 10px 16px; font-size: 0.88rem; min-width: 90px; }
+            .menu-kelas { padding: 16px; }
         }
 
         @media (max-width: 480px) {
-            html, body { padding: 8px 10px; }
-            .ranking-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-            .rank-card { padding: 10px; }
-            .tombol-kelas { gap: 8px; }
+            html, body { padding: 10px 12px; }
+            .ranking-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .rank-card { padding: 12px; }
+            .tombol-kelas { gap: 10px; }
         }
     </style>
 </head>
@@ -273,7 +297,11 @@
             <div class="teks-kop">
                 <h4>PEMERINTAH KABUPATEN MUARA ENIM</h4>
                 <h2>SDN 3 GELUMBANG</h2>
-                <p>Alamat: Jalan Desa Sebau Kecamatan Gelumbang Kab. Muara Enim 31171 &nbsp;|&nbsp; Email: sdn3glmbng@gmail.com &nbsp;|&nbsp; NPSN: 10645318</p>
+                <div class="alamat-kop">Alamat: Jalan Desa Sebau Kecamatan Gelumbang Kab. Muara Enim 31171</div>
+                <div class="baris-bawah-kop">
+                    <span>Email: sdn3glmbng@gmail.com</span>
+                    <span>NPSN: 10645318</span>
+                </div>
                 <div class="garis-pembatas"></div>
             </div>
         </div>
@@ -385,12 +413,3 @@
                 // Tandai tombol yang diklik
                 e.target.classList.add('active');
                 kelasTerpilih = e.target.dataset.kelas;
-                tampilkanData();
-            }
-        });
-
-        // Jalankan saat halaman selesai dimuat
-        document.addEventListener('DOMContentLoaded', muatDataJSON);
-    </script>
-</body>
-</html>
