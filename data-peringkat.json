@@ -54,5 +54,19 @@
     "kelas": "VI",
     "jumlah_nilai": 266.0,
     "rata_rata": 88.7
+  },
+  {
+    "peringkat": 9,
+    "nama": "MUHAMMAD RIZKY",
+    "kelas": "V",
+    "jumlah_nilai": 263.0,
+    "rata_rata": 87.7
+  },
+  {
+    "peringkat": 10,
+    "nama": "YUSUF MAULANA",
+    "kelas": "IV",
+    "jumlah_nilai": 260.5,
+    "rata_rata": 86.8
   }
 ]
