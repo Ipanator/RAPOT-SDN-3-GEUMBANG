@@ -1,5 +1,4 @@
 [
-  // ===================== KELAS I =====================
   {"peringkat":1,"nama":"","kelas":"I","jumlah_nilai":288.5},
   {"peringkat":2,"nama":"","kelas":"I","jumlah_nilai":285.0},
   {"peringkat":3,"nama":"","kelas":"I","jumlah_nilai":282.5},
@@ -11,7 +10,6 @@
   {"peringkat":9,"nama":"","kelas":"I","jumlah_nilai":267.5},
   {"peringkat":10,"nama":"","kelas":"I","jumlah_nilai":265.0},
 
-  // ===================== KELAS II =====================
   {"peringkat":1,"nama":"","kelas":"II","jumlah_nilai":286.0},
   {"peringkat":2,"nama":"","kelas":"II","jumlah_nilai":283.5},
   {"peringkat":3,"nama":"","kelas":"II","jumlah_nilai":281.0},
@@ -23,7 +21,6 @@
   {"peringkat":9,"nama":"","kelas":"II","jumlah_nilai":266.0},
   {"peringkat":10,"nama":"","kelas":"II","jumlah_nilai":263.5},
 
-  // ===================== KELAS III =====================
   {"peringkat":1,"nama":"","kelas":"III","jumlah_nilai":287.0},
   {"peringkat":2,"nama":"","kelas":"III","jumlah_nilai":284.5},
   {"peringkat":3,"nama":"","kelas":"III","jumlah_nilai":282.0},
@@ -35,7 +32,6 @@
   {"peringkat":9,"nama":"","kelas":"III","jumlah_nilai":267.0},
   {"peringkat":10,"nama":"","kelas":"III","jumlah_nilai":264.5},
 
-  // ===================== KELAS IV =====================
   {"peringkat":1,"nama":"","kelas":"IV","jumlah_nilai":285.5},
   {"peringkat":2,"nama":"","kelas":"IV","jumlah_nilai":283.0},
   {"peringkat":3,"nama":"","kelas":"IV","jumlah_nilai":280.5},
@@ -47,7 +43,6 @@
   {"peringkat":9,"nama":"","kelas":"IV","jumlah_nilai":265.5},
   {"peringkat":10,"nama":"","kelas":"IV","jumlah_nilai":263.0},
 
-  // ===================== KELAS V =====================
   {"peringkat":1,"nama":"","kelas":"V","jumlah_nilai":286.5},
   {"peringkat":2,"nama":"","kelas":"V","jumlah_nilai":284.0},
   {"peringkat":3,"nama":"","kelas":"V","jumlah_nilai":281.5},
@@ -59,7 +54,6 @@
   {"peringkat":9,"nama":"","kelas":"V","jumlah_nilai":266.5},
   {"peringkat":10,"nama":"","kelas":"V","jumlah_nilai":264.0},
 
-  // ===================== KELAS VI =====================
   {"peringkat":1,"nama":"","kelas":"VI","jumlah_nilai":287.8},
   {"peringkat":2,"nama":"","kelas":"VI","jumlah_nilai":285.3},
   {"peringkat":3,"nama":"","kelas":"VI","jumlah_nilai":282.8},
