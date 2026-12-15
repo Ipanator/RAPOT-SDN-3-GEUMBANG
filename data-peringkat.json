@@ -2,71 +2,57 @@
   {
     "peringkat": 1,
     "nama": "ANDI PRATAMA",
-    "kelas": "VI-A",
+    "kelas": "I",
     "jumlah_nilai": 288.5,
     "rata_rata": 96.2
   },
   {
     "peringkat": 2,
     "nama": "SITI AISYAH",
-    "kelas": "VI-B",
+    "kelas": "I",
     "jumlah_nilai": 285.0,
     "rata_rata": 95.0
   },
   {
     "peringkat": 3,
     "nama": "BUDI SANTOSO",
-    "kelas": "VI-A",
+    "kelas": "II",
     "jumlah_nilai": 281.0,
     "rata_rata": 93.7
   },
   {
     "peringkat": 4,
     "nama": "RAHMA DEWI",
-    "kelas": "VI-B",
+    "kelas": "II",
     "jumlah_nilai": 278.5,
     "rata_rata": 92.8
   },
   {
     "peringkat": 5,
     "nama": "DWI PUTRA",
-    "kelas": "VI-A",
+    "kelas": "III",
     "jumlah_nilai": 275.0,
     "rata_rata": 91.7
   },
   {
     "peringkat": 6,
     "nama": "INDAH LESTARI",
-    "kelas": "VI-A",
+    "kelas": "IV",
     "jumlah_nilai": 272.0,
     "rata_rata": 90.7
   },
   {
     "peringkat": 7,
     "nama": "GALIH PERDANA",
-    "kelas": "VI-B",
+    "kelas": "V",
     "jumlah_nilai": 269.5,
     "rata_rata": 89.8
   },
   {
     "peringkat": 8,
     "nama": "KARTIKA SARI",
-    "kelas": "VI-A",
+    "kelas": "VI",
     "jumlah_nilai": 266.0,
     "rata_rata": 88.7
-  },
-  {
-    "peringkat": 9,
-    "nama": "MUHAMMAD RIZKY",
-    "kelas": "VI-B",
-    "jumlah_nilai": 263.0,
-    "rata_rata": 87.7
-  },
-  {
-    "peringkat": 10,
-    "nama": "YUSUF MAULANA",
-    "kelas": "VI-A",
-    "jumlah_nilai": 260.5,
-    "rata_rata": 86.8
   }
 ]
