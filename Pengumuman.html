@@ -267,7 +267,7 @@
 <body>
     <div class="container">
 
-        <!-- KOP SEKOLAH - Pastikan nama file logo sesuai! -->
+        <!-- KOP SEKOLAH -->
         <div class="kop-sekolah">
             <img src="logo-sekolah.png" alt="Logo SDN 3 Gelumbang" class="logo-sekolah" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22><rect fill=%22%23ddd%22 width=%2280%22 height=%2280%22 rx=%228%22/><text x=%2240%22 y=%2245%22 text-anchor=%22middle%22 font-size=%2212%22 fill=%22%23666%22>Logo</text></svg>'">
             <div class="teks-kop">
@@ -282,7 +282,7 @@
         <div class="menu-kelas">
             <h3>PILIH KELAS</h3>
             <div class="tombol-kelas" id="tombolKelas">
-                <button class="btn-kelas active" data-kelas="Semua">SEMUA</button>
+                <button class="btn-kelas active" data-kelas="Rekap">REKAP 10 TERBESAR</button>
                 <button class="btn-kelas" data-kelas="I">KELAS I</button>
                 <button class="btn-kelas" data-kelas="II">KELAS II</button>
                 <button class="btn-kelas" data-kelas="III">KELAS III</button>
@@ -315,7 +315,7 @@
 
     <script>
         let semuaData = [];
-        let kelasTerpilih = 'Semua';
+        let kelasTerpilih = 'Rekap';
 
         // Ambil data dari file JSON
         async function muatDataJSON() {
@@ -337,15 +337,15 @@
         // Tampilkan data ke halaman
         function tampilkanData() {
             const wadah = document.getElementById('daftarPeringkat');
-            
-            // Filter berdasarkan kelas yang dipilih
-            let dataTampil = semuaData;
-            if (kelasTerpilih !== 'Semua') {
-                dataTampil = semuaData.filter(s => s.kelas.includes(kelasTerpilih));
-            }
+            let dataTampil;
 
-            // Batasi hanya 10 teratas
-            dataTampil = dataTampil.slice(0, 10);
+            if (kelasTerpilih === 'Rekap') {
+                // REKAP: Urutkan SEMUA siswa dari nilai terbesar, ambil 10 teratas
+                dataTampil = [...semuaData].sort((a, b) => b.jumlah_nilai - a.jumlah_nilai).slice(0,10);
+            } else {
+                // FILTER KETAT: HANYA siswa yang kelasnya SAMA PERSIS
+                dataTampil = semuaData.filter(s => s.kelas === kelasTerpilih);
+            }
 
             if (dataTampil.length === 0) {
                 wadah.innerHTML = `<div class="loading">Belum ada data untuk kelas ini</div>`;
@@ -381,13 +381,4 @@
                 document.querySelectorAll('.btn-kelas').forEach(btn => btn.classList.remove('active'));
                 // Tandai tombol yang diklik
                 e.target.classList.add('active');
-                kelasTerpilih = e.target.dataset.kelas;
-                tampilkanData();
-            }
-        });
-
-        // Jalankan saat halaman selesai dimuat
-        document.addEventListener('DOMContentLoaded', muatDataJSON);
-    </script>
-</body>
-</html>
+               
