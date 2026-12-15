@@ -1,38 +1,73 @@
 [
-   {
-    "peringkat": 1,
-    "nama": "ANDI PRATAMA",
-    "kelas": "I",
-    "jumlah_nilai": 288.5
-  },
-  {
-    "peringkat": 2,
-    "nama": "SITI AISYAH",
-    "kelas": "VI",
-    "jumlah_nilai": 285.0
-  }
-   {
-    "peringkat": 1,
-    "nama": "ANDI PRATAMA",
-    "kelas": "III",
-    "jumlah_nilai": 288.5
-  },
-  {
-    "peringkat": 2,
-    "nama": "SITI AISYAH",
-    "kelas": "IV",
-    "jumlah_nilai": 285.0
-  }
-  {
-    "peringkat": 1,
-    "nama": "ANDI PRATAMA",
-    "kelas": "I",
-    "jumlah_nilai": 288.5
-  },
-  {
-    "peringkat": 2,
-    "nama": "SITI AISYAH",
-    "kelas": "I",
-    "jumlah_nilai": 285.0
-  }
+  // ===================== KELAS I =====================
+  {"peringkat":1,"nama":"","kelas":"I","jumlah_nilai":288.5},
+  {"peringkat":2,"nama":"","kelas":"I","jumlah_nilai":285.0},
+  {"peringkat":3,"nama":"","kelas":"I","jumlah_nilai":282.5},
+  {"peringkat":4,"nama":"","kelas":"I","jumlah_nilai":280.0},
+  {"peringkat":5,"nama":"","kelas":"I","jumlah_nilai":277.5},
+  {"peringkat":6,"nama":"","kelas":"I","jumlah_nilai":275.0},
+  {"peringkat":7,"nama":"","kelas":"I","jumlah_nilai":272.5},
+  {"peringkat":8,"nama":"","kelas":"I","jumlah_nilai":270.0},
+  {"peringkat":9,"nama":"","kelas":"I","jumlah_nilai":267.5},
+  {"peringkat":10,"nama":"","kelas":"I","jumlah_nilai":265.0},
+
+  // ===================== KELAS II =====================
+  {"peringkat":1,"nama":"","kelas":"II","jumlah_nilai":286.0},
+  {"peringkat":2,"nama":"","kelas":"II","jumlah_nilai":283.5},
+  {"peringkat":3,"nama":"","kelas":"II","jumlah_nilai":281.0},
+  {"peringkat":4,"nama":"","kelas":"II","jumlah_nilai":278.5},
+  {"peringkat":5,"nama":"","kelas":"II","jumlah_nilai":276.0},
+  {"peringkat":6,"nama":"","kelas":"II","jumlah_nilai":273.5},
+  {"peringkat":7,"nama":"","kelas":"II","jumlah_nilai":271.0},
+  {"peringkat":8,"nama":"","kelas":"II","jumlah_nilai":268.5},
+  {"peringkat":9,"nama":"","kelas":"II","jumlah_nilai":266.0},
+  {"peringkat":10,"nama":"","kelas":"II","jumlah_nilai":263.5},
+
+  // ===================== KELAS III =====================
+  {"peringkat":1,"nama":"","kelas":"III","jumlah_nilai":287.0},
+  {"peringkat":2,"nama":"","kelas":"III","jumlah_nilai":284.5},
+  {"peringkat":3,"nama":"","kelas":"III","jumlah_nilai":282.0},
+  {"peringkat":4,"nama":"","kelas":"III","jumlah_nilai":279.5},
+  {"peringkat":5,"nama":"","kelas":"III","jumlah_nilai":277.0},
+  {"peringkat":6,"nama":"","kelas":"III","jumlah_nilai":274.5},
+  {"peringkat":7,"nama":"","kelas":"III","jumlah_nilai":272.0},
+  {"peringkat":8,"nama":"","kelas":"III","jumlah_nilai":269.5},
+  {"peringkat":9,"nama":"","kelas":"III","jumlah_nilai":267.0},
+  {"peringkat":10,"nama":"","kelas":"III","jumlah_nilai":264.5},
+
+  // ===================== KELAS IV =====================
+  {"peringkat":1,"nama":"","kelas":"IV","jumlah_nilai":285.5},
+  {"peringkat":2,"nama":"","kelas":"IV","jumlah_nilai":283.0},
+  {"peringkat":3,"nama":"","kelas":"IV","jumlah_nilai":280.5},
+  {"peringkat":4,"nama":"","kelas":"IV","jumlah_nilai":278.0},
+  {"peringkat":5,"nama":"","kelas":"IV","jumlah_nilai":275.5},
+  {"peringkat":6,"nama":"","kelas":"IV","jumlah_nilai":273.0},
+  {"peringkat":7,"nama":"","kelas":"IV","jumlah_nilai":270.5},
+  {"peringkat":8,"nama":"","kelas":"IV","jumlah_nilai":268.0},
+  {"peringkat":9,"nama":"","kelas":"IV","jumlah_nilai":265.5},
+  {"peringkat":10,"nama":"","kelas":"IV","jumlah_nilai":263.0},
+
+  // ===================== KELAS V =====================
+  {"peringkat":1,"nama":"","kelas":"V","jumlah_nilai":286.5},
+  {"peringkat":2,"nama":"","kelas":"V","jumlah_nilai":284.0},
+  {"peringkat":3,"nama":"","kelas":"V","jumlah_nilai":281.5},
+  {"peringkat":4,"nama":"","kelas":"V","jumlah_nilai":279.0},
+  {"peringkat":5,"nama":"","kelas":"V","jumlah_nilai":276.5},
+  {"peringkat":6,"nama":"","kelas":"V","jumlah_nilai":274.0},
+  {"peringkat":7,"nama":"","kelas":"V","jumlah_nilai":271.5},
+  {"peringkat":8,"nama":"","kelas":"V","jumlah_nilai":269.0},
+  {"peringkat":9,"nama":"","kelas":"V","jumlah_nilai":266.5},
+  {"peringkat":10,"nama":"","kelas":"V","jumlah_nilai":264.0},
+
+  // ===================== KELAS VI =====================
+  {"peringkat":1,"nama":"","kelas":"VI","jumlah_nilai":287.8},
+  {"peringkat":2,"nama":"","kelas":"VI","jumlah_nilai":285.3},
+  {"peringkat":3,"nama":"","kelas":"VI","jumlah_nilai":282.8},
+  {"peringkat":4,"nama":"","kelas":"VI","jumlah_nilai":280.3},
+  {"peringkat":5,"nama":"","kelas":"VI","jumlah_nilai":277.8},
+  {"peringkat":6,"nama":"","kelas":"VI","jumlah_nilai":275.3},
+  {"peringkat":7,"nama":"","kelas":"VI","jumlah_nilai":272.8},
+  {"peringkat":8,"nama":"","kelas":"VI","jumlah_nilai":270.3},
+  {"peringkat":9,"nama":"","kelas":"VI","jumlah_nilai":267.8},
+  {"peringkat":10,"nama":"","kelas":"VI","jumlah_nilai":265.3}
 ]
