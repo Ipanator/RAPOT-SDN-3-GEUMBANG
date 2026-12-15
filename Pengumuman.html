@@ -117,7 +117,7 @@
             box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
 
-        .btn-kelas:hover {
+        .btn-kelas:hover, .btn-kelas.active {
             background: #2a5298;
             color: #fff;
             transform: translateY(-2px);
@@ -200,7 +200,17 @@
             line-height: 1.4;
         }
 
-        /* ============== FOOTER ============== */
+        /* ============== STATUS & FOOTER ============== */
+        .status-info {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 6px 12px;
+            text-align: center;
+            color: #fff;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
         .footer-note {
             background: rgba(255, 255, 255, 0.12);
             backdrop-filter: blur(8px);
@@ -214,6 +224,13 @@
         .footer-note p {
             color: #e6f0ff;
             font-size: clamp(0.7rem, 1.3vw, 0.85rem);
+        }
+
+        .loading {
+            color: #fff;
+            text-align: center;
+            padding: 30px;
+            font-size: 1rem;
         }
 
         /* ============== HP ============== */
@@ -253,13 +270,14 @@
         <!-- PILIH KELAS -->
         <div class="menu-kelas">
             <h3>PILIH KELAS</h3>
-            <div class="tombol-kelas">
-                <button class="btn-kelas">KELAS I</button>
-                <button class="btn-kelas">KELAS II</button>
-                <button class="btn-kelas">KELAS III</button>
-                <button class="btn-kelas">KELAS IV</button>
-                <button class="btn-kelas">KELAS V</button>
-                <button class="btn-kelas">KELAS VI</button>
+            <div class="tombol-kelas" id="tombolKelas">
+                <button class="btn-kelas" data-kelas="Semua">SEMUA KELAS</button>
+                <button class="btn-kelas" data-kelas="I">KELAS I</button>
+                <button class="btn-kelas" data-kelas="II">KELAS II</button>
+                <button class="btn-kelas" data-kelas="III">KELAS III</button>
+                <button class="btn-kelas" data-kelas="IV">KELAS IV</button>
+                <button class="btn-kelas" data-kelas="V">KELAS V</button>
+                <button class="btn-kelas" data-kelas="VI">KELAS VI</button>
             </div>
         </div>
 
@@ -269,58 +287,12 @@
             <p>Hasil Pembagian Raport — Semester ______ &nbsp;|&nbsp; Tahun Pelajaran ______/______</p>
         </div>
 
+        <!-- STATUS INFO -->
+        <div class="status-info" id="statusInfo">Memuat data dari berkas JSON...</div>
+
         <!-- DAFTAR PERINGKAT -->
-        <div class="ranking-grid">
-            <div class="rank-card rank-1">
-                <span class="badge badge-1">PERINGKAT 1</span>
-                <h3>Nama Siswa</h3>
-                <p>Nilai: ______</p>
-            </div>
-            <div class="rank-card rank-2">
-                <span class="badge badge-2">PERINGKAT 2</span>
-                <h3>Nama Siswa</h3>
-                <p>Nilai: ______</p>
-            </div>
-            <div class="rank-card rank-3">
-                <span class="badge badge-3">PERINGKAT 3</span>
-                <h3>Nama Siswa</h3>
-                <p>Nilai: ______</p>
-            </div>
-            <div class="rank-card rank-other">
-                <span class="badge badge-other">PERINGKAT 4</span>
-                <h3>Nama Siswa</h3>
-                <p>Nilai: ______</p>
-            </div>
-            <div class="rank-card rank-other">
-                <span class="badge badge-other">PERINGKAT 5</span>
-                <h3>Nama Siswa</h3>
-                <p>Nilai: ______</p>
-            </div>
-            <div class="rank-card rank-other">
-                <span class="badge badge-other">PERINGKAT 6</span>
-                <h3>Nama Siswa</h3>
-                <p>Nilai: ______</p>
-            </div>
-            <div class="rank-card rank-other">
-                <span class="badge badge-other">PERINGKAT 7</span>
-                <h3>Nama Siswa</h3>
-                <p>Nilai: ______</p>
-            </div>
-            <div class="rank-card rank-other">
-                <span class="badge badge-other">PERINGKAT 8</span>
-                <h3>Nama Siswa</h3>
-                <p>Nilai: ______</p>
-            </div>
-            <div class="rank-card rank-other">
-                <span class="badge badge-other">PERINGKAT 9</span>
-                <h3>Nama Siswa</h3>
-                <p>Nilai: ______</p>
-            </div>
-            <div class="rank-card rank-other">
-                <span class="badge badge-other">PERINGKAT 10</span>
-                <h3>Nama Siswa</h3>
-                <p>Nilai: ______</p>
-            </div>
+        <div class="ranking-grid" id="daftarPeringkat">
+            <div class="loading">Sedang memuat data siswa...</div>
         </div>
 
         <!-- KETERANGAN BAWAH -->
@@ -329,5 +301,82 @@
         </div>
 
     </div>
+
+    <script>
+        let semuaData = [];
+        let kelasTerpilih = 'Semua';
+
+        // Ambil data dari file JSON
+        async function muatDataJSON() {
+            try {
+                const res = await fetch('data-peringkat.json');
+                if (!res.ok) throw new Error('File tidak ditemukan');
+                semuaData = await res.json();
+                document.getElementById('statusInfo').innerHTML = 
+                    `✅ Data berhasil dimuat — <strong>${semuaData.length}</strong> siswa terdaftar`;
+                tampilkanData();
+            } catch (err) {
+                document.getElementById('statusInfo').innerHTML = 
+                    `❌ Gagal memuat data: ${err.message} — Pastikan file data-peringkat.json sudah diunggah`;
+                document.getElementById('daftarPeringkat').innerHTML = 
+                    `<div class="loading">Periksa berkas data-peringkat.json</div>`;
+            }
+        }
+
+        // Tampilkan data ke halaman
+        function tampilkanData() {
+            const wadah = document.getElementById('daftarPeringkat');
+            
+            // Filter berdasarkan kelas yang dipilih
+            let dataTampil = semuaData;
+            if (kelasTerpilih !== 'Semua') {
+                dataTampil = semuaData.filter(s => s.kelas.includes(kelasTerpilih));
+            }
+
+            // Batasi hanya 10 teratas
+            dataTampil = dataTampil.slice(0, 10);
+
+            if (dataTampil.length === 0) {
+                wadah.innerHTML = `<div class="loading">Belum ada data untuk kelas ini</div>`;
+                return;
+            }
+
+            wadah.innerHTML = dataTampil.map(siswa => {
+                const kelasKartu = siswa.peringkat === 1 ? 'rank-1' :
+                                   siswa.peringkat === 2 ? 'rank-2' :
+                                   siswa.peringkat === 3 ? 'rank-3' : 'rank-other';
+                const kelasBadge = siswa.peringkat === 1 ? 'badge-1' :
+                                    siswa.peringkat === 2 ? 'badge-2' :
+                                    siswa.peringkat === 3 ? 'badge-3' : 'badge-other';
+
+                return `
+                    <div class="rank-card ${kelasKartu}">
+                        <span class="badge ${kelasBadge}">PERINGKAT ${siswa.peringkat}</span>
+                        <h3>${siswa.nama}</h3>
+                        <p>
+                            Kelas: <strong>${siswa.kelas}</strong><br>
+                            Jumlah Nilai: <strong>${siswa.jumlah_nilai}</strong><br>
+                            Rata-rata: <strong>${siswa.rata_rata}</strong>
+                        </p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Event klik tombol kelas
+        document.getElementById('tombolKelas').addEventListener('click', function(e) {
+            if (e.target.classList.contains('btn-kelas')) {
+                // Hapus status aktif dari semua tombol
+                document.querySelectorAll('.btn-kelas').forEach(btn => btn.classList.remove('active'));
+                // Tandai tombol yang diklik
+                e.target.classList.add('active');
+                kelasTerpilih = e.target.dataset.kelas;
+                tampilkanData();
+            }
+        });
+
+        // Jalankan saat halaman selesai dimuat
+        document.addEventListener('DOMContentLoaded', muatDataJSON);
+    </script>
 </body>
 </html>
