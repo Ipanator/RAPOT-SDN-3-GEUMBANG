@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pengumuman Peringkat Siswa - Pembagian Raport</title>
+    <title>Pengumuman Peringkat Siswa - SDN 3 Gelumbang</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -24,6 +24,110 @@
             margin: 0 auto;
         }
 
+        /* ======================================
+           KOP SEKOLAH — Sesuai Dokumen
+        ====================================== */
+        .kop-sekolah {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 25px 30px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.12);
+            margin-bottom: 25px;
+        }
+
+        .logo-sekolah {
+            width: 95px;
+            height: 95px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .teks-kop {
+            flex: 1;
+            text-align: center;
+        }
+
+        .teks-kop h4 {
+            font-size: clamp(0.9rem, 2vw, 1.15rem);
+            font-weight: 600;
+            color: #000000;
+            letter-spacing: 0.5px;
+        }
+
+        .teks-kop h2 {
+            font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+            font-weight: 700;
+            color: #000000;
+            margin: 4px 0 8px;
+            letter-spacing: 0.6px;
+        }
+
+        .teks-kop p {
+            font-size: clamp(0.78rem, 1.8vw, 0.95rem);
+            color: #222222;
+            line-height: 1.6;
+        }
+
+        .garis-pembatas {
+            height: 3px;
+            background: #000000;
+            margin-top: 12px;
+            border-radius: 2px;
+        }
+
+        /* ======================================
+           MENU PILIHAN KELAS
+        ====================================== */
+        .menu-kelas {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            margin-bottom: 30px;
+        }
+
+        .menu-kelas h3 {
+            color: #ffffff;
+            font-size: clamp(1.3rem, 3vw, 1.7rem);
+            margin-bottom: 18px;
+            font-weight: 600;
+        }
+
+        .tombol-kelas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .btn-kelas {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #ffffff, #e8f0ff);
+            color: #1e3c72;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-kelas:hover {
+            transform: translateY(-4px);
+            background: linear-gradient(135deg, #3a7bd5, #2a5298);
+            color: #ffffff;
+        }
+
+        /* ======================================
+           JUDUL UTAMA
+        ====================================== */
         .header-card {
             background: rgba(255, 255, 255, 0.15);
             backdrop-filter: blur(12px);
@@ -40,7 +144,6 @@
             font-size: clamp(1.7rem, 4vw, 2.9rem);
             font-weight: 700;
             margin-bottom: 12px;
-            text-shadow: 0 3px 10px rgba(0,0,0,0.25);
         }
 
         .header-card p {
@@ -49,6 +152,9 @@
             font-weight: 400;
         }
 
+        /* ======================================
+           DAFTAR PERINGKAT
+        ====================================== */
         .ranking-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -143,7 +249,33 @@
             font-size: 1.05rem;
         }
 
+        /* ======================================
+           RESPONSIF — Tampilan HP
+        ====================================== */
+        @media (max-width: 768px) {
+            .kop-sekolah {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+                gap: 15px;
+            }
+            .logo-sekolah {
+                width: 80px;
+                height: 80px;
+            }
+        }
+
         @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+            .kop-sekolah {
+                padding: 15px;
+            }
+            .logo-sekolah {
+                width: 70px;
+                height: 70px;
+            }
             .header-card {
                 padding: 24px;
             }
@@ -155,77 +287,117 @@
 </head>
 <body>
     <div class="container">
-        <div class="header-card">
-            <h1>🏆 PENGUMUMAN PERINGKAT SISWA</h1>
-            <p>Hasil Pembagian Raport — Semester Tahun Pelajaran</p>
+
+        <!-- ======================================
+                  KOP SEKOLAH
+        ====================================== -->
+        <div class="kop-sekolah">
+            <img src="logo-sekolah.png" alt="Logo SDN 3 Gelumbang" class="logo-sekolah">
+            <div class="teks-kop">
+                <h4>PEMERINTAH KABUPATEN MUARA ENIM</h4>
+                <h2>SDN 3 GELUMBANG</h2>
+                <p>Alamat: Jalan Desa Sebau Kecamatan Gelumbang Kabupaten Muara Enim 31171<br>
+                Email: sdn3glmbng@gmail.com &nbsp;|&nbsp; NPSN: 10645318</p>
+                <div class="garis-pembatas"></div>
+            </div>
         </div>
 
+        <!-- ======================================
+                  MENU PILIHAN KELAS
+        ====================================== -->
+        <div class="menu-kelas">
+            <h3>PILIH KELAS</h3>
+            <div class="tombol-kelas">
+                <button class="btn-kelas">KELAS I</button>
+                <button class="btn-kelas">KELAS II</button>
+                <button class="btn-kelas">KELAS III</button>
+                <button class="btn-kelas">KELAS IV</button>
+                <button class="btn-kelas">KELAS V</button>
+                <button class="btn-kelas">KELAS VI</button>
+            </div>
+        </div>
+
+        <!-- ======================================
+                  JUDUL UTAMA
+        ====================================== -->
+        <div class="header-card">
+            <h1>PENGUMUMAN PERINGKAT SISWA</h1>
+            <p>Hasil Pembagian Raport — Semester ______ Tahun Pelajaran ______/______</p>
+        </div>
+
+        <!-- ======================================
+                  DAFTAR PERINGKAT
+        ====================================== -->
         <div class="ranking-grid">
             <!-- PERINGKAT 1 -->
             <div class="rank-card rank-1">
                 <span class="badge badge-1">PERINGKAT 1</span>
                 <h3>Nama Siswa</h3>
-                <p>Kelas : <strong>______</strong><br>Nilai Rata‑rata : <strong>______</strong></p>
+                <p>Kelas : <strong>______</strong><br>Nilai Rata-rata : <strong>______</strong></p>
             </div>
             <!-- PERINGKAT 2 -->
             <div class="rank-card rank-2">
                 <span class="badge badge-2">PERINGKAT 2</span>
                 <h3>Nama Siswa</h3>
-                <p>Kelas : <strong>______</strong><br>Nilai Rata‑rata : <strong>______</strong></p>
+                <p>Kelas : <strong>______</strong><br>Nilai Rata-rata : <strong>______</strong></p>
             </div>
             <!-- PERINGKAT 3 -->
             <div class="rank-card rank-3">
                 <span class="badge badge-3">PERINGKAT 3</span>
                 <h3>Nama Siswa</h3>
-                <p>Kelas : <strong>______</strong><br>Nilai Rata‑rata : <strong>______</strong></p>
+                <p>Kelas : <strong>______</strong><br>Nilai Rata-rata : <strong>______</strong></p>
             </div>
             <!-- PERINGKAT 4 -->
             <div class="rank-card rank-other">
                 <span class="badge badge-other">PERINGKAT 4</span>
                 <h3>Nama Siswa</h3>
-                <p>Kelas : <strong>______</strong><br>Nilai Rata‑rata : <strong>______</strong></p>
+                <p>Kelas : <strong>______</strong><br>Nilai Rata-rata : <strong>______</strong></p>
             </div>
             <!-- PERINGKAT 5 -->
             <div class="rank-card rank-other">
                 <span class="badge badge-other">PERINGKAT 5</span>
                 <h3>Nama Siswa</h3>
-                <p>Kelas : <strong>______</strong><br>Nilai Rata‑rata : <strong>______</strong></p>
+                <p>Kelas : <strong>______</strong><br>Nilai Rata-rata : <strong>______</strong></p>
             </div>
             <!-- PERINGKAT 6 -->
             <div class="rank-card rank-other">
                 <span class="badge badge-other">PERINGKAT 6</span>
                 <h3>Nama Siswa</h3>
-                <p>Kelas : <strong>______</strong><br>Nilai Rata‑rata : <strong>______</strong></p>
+                <p>Kelas : <strong>______</strong><br>Nilai Rata-rata : <strong>______</strong></p>
             </div>
             <!-- PERINGKAT 7 -->
             <div class="rank-card rank-other">
                 <span class="badge badge-other">PERINGKAT 7</span>
                 <h3>Nama Siswa</h3>
-                <p>Kelas : <strong>______</strong><br>Nilai Rata‑rata : <strong>______</strong></p>
+                <p>Kelas : <strong>______</strong><br>Nilai Rata-rata : <strong>______</strong></p>
             </div>
             <!-- PERINGKAT 8 -->
             <div class="rank-card rank-other">
                 <span class="badge badge-other">PERINGKAT 8</span>
                 <h3>Nama Siswa</h3>
-                <p>Kelas : <strong>______</strong><br>Nilai Rata‑rata : <strong>______</strong></p>
+                <p>Kelas : <strong>______</strong><br>Nilai Rata-rata : <strong>______</strong></p>
             </div>
             <!-- PERINGKAT 9 -->
             <div class="rank-card rank-other">
                 <span class="badge badge-other">PERINGKAT 9</span>
                 <h3>Nama Siswa</h3>
-                <p>Kelas : <strong>______</strong><br>Nilai Rata‑rata : <strong>______</strong></p>
+                <p>Kelas : <strong>______</strong><br>Nilai Rata-rata : <strong>______</strong></p>
             </div>
             <!-- PERINGKAT 10 -->
             <div class="rank-card rank-other">
                 <span class="badge badge-other">PERINGKAT 10</span>
                 <h3>Nama Siswa</h3>
-                <p>Kelas : <strong>______</strong><br>Nilai Rata‑rata : <strong>______</strong></p>
+                <p>Kelas : <strong>______</strong><br>Nilai Rata-rata : <strong>______</strong></p>
             </div>
         </div>
 
+        <!-- ======================================
+                  CATATAN KAKI
+        ====================================== -->
         <div class="footer-note">
-            <p><em>Selamat kepada seluruh siswa yang telah meraih prestasi! Tetap semangat belajar dan berjuang untuk masa depan yang lebih baik.</em></p>
+            <p>Selamat kepada seluruh siswa yang telah meraih prestasi! Tetap semangat belajar dan berjuang untuk masa depan yang lebih baik.</p>
         </div>
+
     </div>
 </body>
 </html>
