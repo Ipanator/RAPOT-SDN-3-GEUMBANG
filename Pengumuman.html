@@ -31,16 +31,15 @@
 
         /* ============== KOP SEKOLAH ============== */
         .kop-sekolah {
-    background: #ffffff;
-    border-radius: 20px;
-    padding: 18px 22px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;  /* ← Tambah ini */
-    gap: 8px;                       /* ← Kecilkan jadi 8px */
-    box-shadow: 0 6px 20px rgba(100, 150, 220, 0.15);
-}
-
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;   /* ✅ KEMBALI RATA TENGAH */
+            gap: 15px;                 /* ✅ Jarak logo & teks — sesuaikan sesuai selera */
+            box-shadow: 0 6px 20px rgba(100, 150, 220, 0.15);
+        }
 
         .logo-sekolah {
             width: 75px;
@@ -51,10 +50,9 @@
         }
 
         .teks-kop {
-    flex: none;        /* ← UBAG DARI flex: 1 MENJADI flex: none */
-    text-align: center;
-}
-
+            flex: none;
+            text-align: center;
+        }
 
         .teks-kop h4 {
             font-size: clamp(0.75rem, 1.5vw, 0.95rem);
@@ -84,12 +82,11 @@
         }
 
         .garis-pembatas {
-    height: 2px;
-    background: #7aa7d8;
-    margin: 8px auto 0;   /* auto = rata tengah */
-    max-width: 700px;     /* sesuaikan mau seberapa panjang garisnya */
-}
-
+            height: 2px;
+            background: #7aa7d8;
+            margin: 8px auto 0;
+            max-width: 700px;
+        }
 
         /* ============== MENU KELAS ============== */
         .menu-kelas {
@@ -337,7 +334,6 @@
         let semuaData = [];
         let kelasTerpilih = 'Rekap';
 
-        // Ambil data dari file JSON
         async function muatDataJSON() {
             try {
                 const res = await fetch('data-peringkat.json');
@@ -358,16 +354,13 @@
             }
         }
 
-        // Tampilkan data ke halaman
         function tampilkanData() {
             const wadah = document.getElementById('daftarPeringkat');
             let dataTampil;
 
             if (kelasTerpilih === 'Rekap') {
-                // REKAP: Urutkan SEMUA siswa dari nilai terbesar, ambil 10 teratas
                 dataTampil = [...semuaData].sort((a, b) => b.jumlah_nilai - a.jumlah_nilai).slice(0,10);
             } else {
-                // FILTER KETAT: HANYA siswa yang kelasnya SAMA PERSIS
                 dataTampil = semuaData.filter(s => s.kelas === kelasTerpilih);
             }
 
@@ -397,19 +390,15 @@
             }).join('');
         }
 
-        // Event klik tombol kelas
         document.getElementById('tombolKelas').addEventListener('click', function(e) {
             if (e.target.classList.contains('btn-kelas')) {
-                // Hapus status aktif dari semua tombol
                 document.querySelectorAll('.btn-kelas').forEach(btn => btn.classList.remove('active'));
-                // Tandai tombol yang diklik
                 e.target.classList.add('active');
                 kelasTerpilih = e.target.dataset.kelas;
                 tampilkanData();
             }
         });
 
-        // Jalankan saat halaman selesai dimuat
         document.addEventListener('DOMContentLoaded', muatDataJSON);
     </script>
 </body>
