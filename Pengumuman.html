@@ -12,10 +12,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-/* ==================================================
-   1. DASAR DESAIN
-================================================== */
-
 :root {
     --navy: #1d355b;
     --blue: #416b9d;
@@ -56,10 +52,6 @@ button {
     font-family: inherit;
 }
 
-/* ==================================================
-   2. KERANGKA UTAMA
-================================================== */
-
 .container {
     width: 100%;
     max-width: 1250px;
@@ -72,10 +64,6 @@ button {
 
     min-height: 0;
 }
-
-/* ==================================================
-   3. KOP SEKOLAH
-================================================== */
 
 .kop-sekolah {
     flex-shrink: 0;
@@ -150,10 +138,6 @@ button {
     );
 }
 
-/* ==================================================
-   4. NAVIGASI KELAS
-================================================== */
-
 .menu-kelas {
     flex-shrink: 0;
 
@@ -204,10 +188,6 @@ button {
     border-color: #537eaf;
 }
 
-/* ==================================================
-   5. JUDUL PENGUMUMAN
-================================================== */
-
 .header-card {
     flex-shrink: 0;
     position: relative;
@@ -242,10 +222,6 @@ button {
     color: var(--text);
     font-size: clamp(8px, .95vw, 11px);
 }
-
-/* ==================================================
-   6. STATISTIK
-================================================== */
 
 .statistik {
     flex-shrink: 0;
@@ -305,10 +281,6 @@ button {
     font-weight: 500;
 }
 
-/* ==================================================
-   7. DAFTAR PERINGKAT
-================================================== */
-
 .ranking-grid {
     position: relative;
 
@@ -322,8 +294,6 @@ button {
 
     gap: 9px;
 }
-
-/* WATERMARK LOGO */
 
 .ranking-grid::before {
     content: "";
@@ -346,8 +316,6 @@ button {
     opacity: .055;
 }
 
-/* WATERMARK TEKS */
-
 .ranking-grid::after {
     content: "SDN 3 GELUMBANG";
     position: absolute;
@@ -365,8 +333,6 @@ button {
 
     color: rgba(49,91,138,.035);
 }
-
-/* KARTU */
 
 .rank-card {
     position: relative;
@@ -396,8 +362,6 @@ button {
     box-shadow: 0 6px 16px rgba(44,83,130,.13);
 }
 
-/* WARNA KARTU */
-
 .rank-1 {
     border-left-color: var(--gold);
     background: linear-gradient(135deg,#fffdf6,#fff5dc);
@@ -416,10 +380,6 @@ button {
 .rank-other {
     border-left-color: #83a5cf;
 }
-
-/* ==================================================
-   8. MEDALI JUARA
-================================================== */
 
 .rank-top {
     display: flex;
@@ -481,25 +441,10 @@ button {
     letter-spacing: .3px;
 }
 
-.badge-1 {
-    background: #c69b3e;
-}
-
-.badge-2 {
-    background: #8394ab;
-}
-
-.badge-3 {
-    background: #b87954;
-}
-
-.badge-other {
-    background: #7895ba;
-}
-
-/* ==================================================
-   9. NAMA SISWA
-================================================== */
+.badge-1 { background: #c69b3e; }
+.badge-2 { background: #8394ab; }
+.badge-3 { background: #b87954; }
+.badge-other { background: #7895ba; }
 
 .rank-card h3 {
     color: var(--navy);
@@ -511,10 +456,6 @@ button {
     margin-bottom: 5px;
     overflow-wrap: anywhere;
 }
-
-/* ==================================================
-   10. NISN
-================================================== */
 
 .nisn-row {
     display: flex;
@@ -549,8 +490,6 @@ button {
     white-space: nowrap;
 }
 
-/* WARNA NISN JUARA */
-
 .rank-1 .nisn-row {
     background: rgba(255,245,220,.85);
     border-color: #f0dfb6;
@@ -563,10 +502,6 @@ button {
 .rank-3 .nisn-row {
     background: rgba(255,238,227,.9);
 }
-
-/* ==================================================
-   11. NILAI DAN KELAS
-================================================== */
 
 .rank-detail {
     display: flex;
@@ -587,10 +522,6 @@ button {
     color: var(--navy);
     font-weight: 800;
 }
-
-/* ==================================================
-   12. STATUS DAN FOOTER
-================================================== */
 
 .status-info {
     flex-shrink: 0;
@@ -634,10 +565,6 @@ button {
     letter-spacing: .5px;
 }
 
-/* ==================================================
-   13. KONDISI DATA KOSONG
-================================================== */
-
 .loading {
     position: relative;
     z-index: 2;
@@ -654,10 +581,6 @@ button {
     font-size: 12px;
     padding: 10px;
 }
-
-/* ==================================================
-   14. RESPONSIVE HP
-================================================== */
 
 @media (max-width:768px) {
 
@@ -740,8 +663,6 @@ button {
         font-size: clamp(7px,1.9vw,9px);
     }
 
-    /* STATISTIK HP */
-
     .statistik {
         gap: 5px;
     }
@@ -766,8 +687,6 @@ button {
     .stat-info span {
         font-size: clamp(6px,1.6vw,8px);
     }
-
-    /* DAFTAR PERINGKAT HP */
 
     .ranking-grid {
         grid-template-columns: repeat(2,minmax(0,1fr));
@@ -808,8 +727,6 @@ button {
         margin-bottom: 3px;
     }
 
-    /* NISN HP */
-
     .nisn-row {
         padding: 3px 5px;
         margin-bottom: 4px;
@@ -848,10 +765,6 @@ button {
         font-size: 6px;
     }
 }
-
-/* ==================================================
-   15. LAYAR PENDEK
-================================================== */
 
 @media (max-height:700px) {
 
@@ -902,10 +815,6 @@ button {
     }
 }
 
-/* ==================================================
-   16. HP LAYAR PENDEK
-================================================== */
-
 @media (max-width:768px) and (max-height:600px) {
 
     .logo-sekolah {
@@ -955,10 +864,6 @@ button {
     }
 }
 
-/* ==================================================
-   17. LAYAR SANGAT LEBAR
-================================================== */
-
 @media (min-width:1400px) {
 
     .container {
@@ -975,9 +880,12 @@ button {
 
 <body>
 
-<div class="container">
+<!-- MUSIK LATAR -->
+<audio id="musikLatar" loop preload="auto">
+    <source src="musikrank.mp3" type="audio/mpeg">
+</audio>
 
-    <!-- KOP SEKOLAH -->
+<div class="container">
 
     <header class="kop-sekolah">
 
@@ -1010,8 +918,6 @@ button {
 
     </header>
 
-    <!-- PILIH KELAS -->
-
     <section class="menu-kelas">
 
         <h3>PILIH KELAS</h3>
@@ -1033,8 +939,6 @@ button {
 
     </section>
 
-    <!-- JUDUL -->
-
     <section class="header-card">
 
         <span class="label-resmi">
@@ -1050,8 +954,6 @@ button {
         </p>
 
     </section>
-
-    <!-- STATISTIK -->
 
     <section class="statistik">
 
@@ -1090,8 +992,6 @@ button {
 
     </section>
 
-    <!-- DAFTAR PERINGKAT -->
-
     <main class="ranking-grid" id="daftarPeringkat">
 
         <div class="loading">
@@ -1100,13 +1000,9 @@ button {
 
     </main>
 
-    <!-- STATUS -->
-
     <div class="status-info" id="statusInfo">
         Memuat data pengumuman...
     </div>
-
-    <!-- FOOTER -->
 
     <footer class="footer-note">
 
@@ -1126,14 +1022,50 @@ button {
 <script>
 
 /* ==================================================
-   1. DATA
+   1. MUSIK LATAR
+================================================== */
+
+const musikLatar = document.getElementById('musikLatar');
+
+musikLatar.volume = 0.35;
+
+let musikSudahDimulai = false;
+
+function mulaiMusik() {
+
+    if (musikSudahDimulai) return;
+
+    musikLatar.play()
+        .then(() => {
+            musikSudahDimulai = true;
+
+            // Hapus pendengar setelah musik berhasil dimulai
+            document.removeEventListener('click', mulaiMusik);
+            document.removeEventListener('touchstart', mulaiMusik);
+            document.removeEventListener('keydown', mulaiMusik);
+        })
+        .catch(error => {
+            console.log('Musik menunggu interaksi pengguna.');
+        });
+
+}
+
+// Mulai musik setelah interaksi pertama pengunjung
+document.addEventListener('click', mulaiMusik);
+document.addEventListener('touchstart', mulaiMusik);
+document.addEventListener('keydown', mulaiMusik);
+
+
+/* ==================================================
+   2. DATA
 ================================================== */
 
 let semuaData = [];
 let kelasTerpilih = 'Rekap';
 
+
 /* ==================================================
-   2. MUAT JSON
+   3. MUAT JSON
 ================================================== */
 
 async function muatDataJSON() {
@@ -1154,7 +1086,6 @@ async function muatDataJSON() {
             throw new Error('Format JSON tidak valid.');
         }
 
-        // Memastikan data siswa memiliki properti yang diperlukan
         const dataValid = data.every(siswa =>
             siswa &&
             siswa.nama &&
@@ -1197,8 +1128,9 @@ async function muatDataJSON() {
 
 }
 
+
 /* ==================================================
-   3. STATISTIK DINAMIS
+   4. STATISTIK DINAMIS
 ================================================== */
 
 function perbaruiStatistik() {
@@ -1215,8 +1147,9 @@ function perbaruiStatistik() {
 
 }
 
+
 /* ==================================================
-   4. ESCAPE TEKS JSON
+   5. ESCAPE TEKS JSON
 ================================================== */
 
 function escapeHTML(teks) {
@@ -1235,8 +1168,9 @@ function escapeHTML(teks) {
 
 }
 
+
 /* ==================================================
-   5. TAMPILKAN DATA PERINGKAT
+   6. TAMPILKAN DATA PERINGKAT
 ================================================== */
 
 function tampilkanData() {
@@ -1259,12 +1193,8 @@ function tampilkanData() {
 
     }
 
-    // UPDATE JUMLAH DATA
-
     document.getElementById('totalTampil').textContent =
         dataTampil.length;
-
-    // UPDATE STATUS
 
     if (kelasTerpilih === 'Rekap') {
 
@@ -1278,8 +1208,6 @@ function tampilkanData() {
 
     }
 
-    // JIKA DATA KOSONG
-
     if (dataTampil.length === 0) {
 
         wadah.innerHTML =
@@ -1289,13 +1217,9 @@ function tampilkanData() {
 
     }
 
-    // MEMBUAT KARTU SISWA
-
     wadah.innerHTML = dataTampil.map(siswa => {
 
         const peringkat = Number(siswa.peringkat);
-
-        // WARNA KARTU
 
         const kelasKartu =
             peringkat === 1 ? 'rank-1' :
@@ -1303,15 +1227,11 @@ function tampilkanData() {
             peringkat === 3 ? 'rank-3' :
             'rank-other';
 
-        // WARNA BADGE
-
         const kelasBadge =
             peringkat === 1 ? 'badge-1' :
             peringkat === 2 ? 'badge-2' :
             peringkat === 3 ? 'badge-3' :
             'badge-other';
-
-        // WARNA MEDALI
 
         const kelasMedali =
             peringkat === 1 ? 'medal-1' :
@@ -1319,27 +1239,17 @@ function tampilkanData() {
             peringkat === 3 ? 'medal-3' :
             'medal-other';
 
-        // SIMBOL MEDALI
-
         const simbolMedali =
             peringkat <= 3 ? '★' : String(peringkat);
-
-        // DATA SISWA
 
         const nama = escapeHTML(siswa.nama);
         const kelas = escapeHTML(siswa.kelas);
         const nilai = escapeHTML(siswa.jumlah_nilai);
-
-        // MEMBACA NISN DARI JSON
-        // Tipe string mempertahankan angka nol di depan.
-
         const nisn = escapeHTML(siswa.nisn || '-');
 
         return `
 
             <article class="rank-card ${kelasKartu}">
-
-                <!-- MEDALI DAN PERINGKAT -->
 
                 <div class="rank-top">
 
@@ -1353,11 +1263,7 @@ function tampilkanData() {
 
                 </div>
 
-                <!-- NAMA SISWA -->
-
                 <h3>${nama}</h3>
-
-                <!-- NOMOR INDUK SISWA NASIONAL -->
 
                 <div class="nisn-row">
 
@@ -1370,8 +1276,6 @@ function tampilkanData() {
                     </span>
 
                 </div>
-
-                <!-- KELAS DAN NILAI -->
 
                 <div class="rank-detail">
 
@@ -1394,8 +1298,9 @@ function tampilkanData() {
 
 }
 
+
 /* ==================================================
-   6. PILIH KELAS
+   7. PILIH KELAS
 ================================================== */
 
 document.getElementById('tombolKelas')
@@ -1405,27 +1310,20 @@ document.getElementById('tombolKelas')
 
     if (!tombol) return;
 
-    // HAPUS STATUS AKTIF SEBELUMNYA
-
     document.querySelectorAll('.btn-kelas')
         .forEach(btn => btn.classList.remove('active'));
 
-    // AKTIFKAN TOMBOL TERPILIH
-
     tombol.classList.add('active');
 
-    // SIMPAN KELAS TERPILIH
-
     kelasTerpilih = tombol.dataset.kelas;
-
-    // TAMPILKAN DATA BARU
 
     tampilkanData();
 
 });
 
+
 /* ==================================================
-   7. JALANKAN PROGRAM
+   8. JALANKAN PROGRAM
 ================================================== */
 
 document.addEventListener('DOMContentLoaded', muatDataJSON);
